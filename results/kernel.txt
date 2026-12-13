@@ -1,4 +1,4 @@
-TLCA9: 47 roots, 11321 declarations, axioms [Classical.choice, Quot.sound, propext]
+TLCA9: 65 roots, 11431 declarations, axioms [Classical.choice, Quot.sound, propext]
 checked OAI.PureTypeSystem.weak_implies_strong
 checked OAI.PureTypeSystem.relational_exclusion
 checked OAI.PureTypeSystem.normalization_of_finite_exclusion
@@ -46,4 +46,22 @@ checked TLCA9.Examples.branches
 checked TLCA9.Examples.strict
 checked TLCA9.Examples.normal_start
 checked TLCA9.Examples.forbidden_payload
+checked TLCA9.Named.read_render
+checked TLCA9.Named.canonical
+checked TLCA9.admits_iff
+checked TLCA9.Examples.named_examples
+checked TLCA9.Examples.toy_rules
+checked TLCA9.Examples.annotation_exact
+checked TLCA9.Examples.shape_example
+checked TLCA9.Examples.raw_weak_not_strong
+checked TLCA9.Examples.changed_iff
+checked TLCA9.Examples.reducible_input
+checked TLCA9.Examples.lambda_input
+checked TLCA9.Examples.MissingLength.typing
+checked TLCA9.Examples.MissingLength.first_steps
+checked TLCA9.Examples.MissingLength.paths
+checked TLCA9.Examples.MissingLength.exact_lengths
+checked TLCA9.Examples.MissingLength.exact_input_lengths
+checked TLCA9.Examples.MissingLength.prefix_bound
+checked TLCA9.Examples.MissingLength.missing_three
 Fresh kernel replay passed.

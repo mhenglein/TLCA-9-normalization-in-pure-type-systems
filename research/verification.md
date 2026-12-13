@@ -40,20 +40,51 @@ is separate evidence.
 | Is a graph exclusion assumed? | `relational_exclusion` and `normalization_of_finite_exclusion` | The former discharges the latter's premise. |
 | Is the main proof circular? | Import structure below | None of the premises for the bridge, tests or raw extensions imports the final theorem. |
 
+## Worked examples
+
+[Notation.lean](../formal/TLCA9/Notation.lean) checks the paper's notation.
+`read_render` gives a named spelling for every indexed raw term.
+`canonical` preserves the indexed reading of any spelling that parses.
+Equality up to renaming is defined by that reading. Both formal typing
+systems use indices. There is no separate system of named typing rules.
+
+* `named_examples` reads the actual terms `M` and `N` in their open contexts.
+  `toy_rules` checks the two pairs of product inputs and the unsorted outputs.
+  `annotation_exact` proves the unique step for both `D` and `M`.
+* `admits_iff` handles the empty context without axioms. `shape_example`
+  checks the difference between bound and free leaves under one binder.
+* [Restrictions.lean](../formal/TLCA9/Restrictions.lean) proves the raw
+  counterexample to a termwise WN implication. It also proves that each
+  relaxed input rule allows an infinite path from a typed normal term.
+  For terms over natural-number sorts, `changed_iff` checks that restoring
+  both conditions gives exactly `InputStep`.
+
 ## Exact lengths to a normal form
 
 [`Finishes R m n`](../formal/TLCA9/Dynamics.lean#L92-L95) counts exactly
 `n` steps from `m` to a term with no `R`-successor. A prefix may still have
 a successor. [`input_finishes_iff`](../formal/TLCA9/Dynamics.lean#L111)
 proves equality of these finishing lengths for both relations without a
-typing hypothesis. It uses `propext` and `Quot.sound`. The specific
-two-or-four-step example is a paper calculation.
+typing hypothesis. It uses `propext` and `Quot.sound`.
+
+[Worked.lean](../formal/TLCA9/Worked.lean) checks the example in Section 5.
+
+| Lean result | What it proves |
+|---|---|
+| [`typing`](../formal/TLCA9/Worked.lean#L31) | The context is valid. The start and endpoint both have type `U`. |
+| [`first_steps` and `paths`](../formal/TLCA9/Worked.lean#L80-L99) | There are exactly two ordinary first choices. Both displayed paths end at the same normal term. |
+| [`exact_lengths` and `exact_input_lengths`](../formal/TLCA9/Worked.lean#L157-L174) | In either relation a path can finish in exactly `n` steps if and only if `n = 2` or `n = 4`. |
+| [`prefix_bound` and `missing_three`](../formal/TLCA9/Worked.lean#L193-L210) | All prefixes have length at most four. A three-step prefix exists. No three-step prefix can end in normal form. |
+
+The ordinary typing, paths and length classification use no axioms.
+The other three checks use only `propext` and `Quot.sound`.
 
 ## Dependency order
 
-The local [statement](../formal/TLCA9/Statement.lean) and five more
-standalone modules use only Lean's base library. These are Examples, Shape,
-Bounds, Inputs and Dynamics. The bridge imports the original Basic module.
+The local [statement](../formal/TLCA9/Statement.lean) and eight more
+modules use only Lean's base library. These are Examples, Shape, Bounds,
+Inputs, Dynamics, Worked, Restrictions and Notation.
+The bridge imports the original Basic module.
 The normal-context proof in Tests imports the original Typing module, which
 provides generation, substitution, regularity and subject reduction.
 Transfer imports Bridge, Tests and Bounds. Only the [top-level module](../formal/TLCA9.lean)
@@ -90,8 +121,8 @@ chosen in the universal theorem.
   requires exact equality with [the reviewed table](../results/axioms.tsv).
   Rows without a second value have no axiom dependencies. Axiom names refer
   to Lean's foundational principles, separate from the parameter A of a PTS.
-  Thirty of the 47 roots use all three permitted axioms. Six use only
-  `Quot.sound` and `propext`. The eleven example theorems use none.
+  Of the 65 checked theorems, 30 use all three permitted axioms, 11 use
+  only `Quot.sound` and `propext`, one uses only `propext` and 23 use none.
 * [Replay.lean](../scripts/Replay.lean) is a separate program. It reads full
   proof bodies, walks the transitive constants of the roots, includes mutual
   inductives and constructors, and rejects missing, unsafe and partial
@@ -103,10 +134,10 @@ chosen in the universal theorem.
   It does not replay unrelated Mathlib theorems or unused tactics.
 * [standalone.sh](../scripts/standalone.sh) also rebuilds the independent
   base-library part in a new directory, then invokes the stock
-  `leanchecker -v --fresh TLCA9.Dynamics` on the whole resulting environment.
+  `leanchecker -v --fresh TLCA9.Notation` on the whole resulting environment.
   Code that runs a checker is outside the proof. The source scan is an extra
   diagnostic. The kernel checks are the decisive evidence.
 * Formal verification does not certify the historical interpretation,
   bibliographic priority, or the absence of implementation bugs in Lean.
-  The [mathematical note](../paper/normalization.md) explains the comparison
+  The [paper](../paper/normalization.pdf) explains the comparison
   with named syntax and gives the proofs of the extra claims.

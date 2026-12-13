@@ -8,6 +8,8 @@ a normal form. Strong normalization (SN) rules out every infinite path.
 
 The identifiers refer to the [research plan](research/plan.md).
 The [paper](paper/normalization.pdf) gives the arguments in order.
+The [LaTeX](paper/normalization.tex) is its sole source. It links to the
+[checked Lean revision](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/tree/6bedc467daf81893ee9796f2da7668f8f8cdc20b/formal).
 
 | Claim | Result | Lean proof |
 |---|---|---|
@@ -21,18 +23,30 @@ The [paper](paper/normalization.pdf) gives the arguments in order.
 
 The proof of equivalence in C2 is independent of C1. C3 first derives WN
 using only typing and reduction lemmas. C4, C5 and C7 use only Lean's base library.
-The [examples](formal/TLCA9/Examples.lean) check capture avoidance,
-reduction in annotations and nonfunctional rules. [Further examples](formal/TLCA9/Dynamics.lean#L131)
-show infinite branching and what fails if inputs may be lambdas.
+All five numbered results in the paper have Lean proofs.
+
+## Worked examples
+
+* [The open annotation](formal/TLCA9/Examples.lean) checks reduction inside
+  a type, capture avoidance and rules with two outputs.
+  [The notation checks](formal/TLCA9/Notation.lean#L111) connect the named
+  examples to their indexed terms.
+* [The missing length](formal/TLCA9/Worked.lean) checks the typing and both
+  paths. In both relations the only finishing lengths are two and four.
+  A three-step prefix exists, and none ends in normal form.
+* [Infinite branching](formal/TLCA9/Dynamics.lean#L131) can occur under the
+  input rule. [The counterexamples](formal/TLCA9/Restrictions.lean#L56)
+  give infinite paths when either restriction on inputs is dropped.
 
 ## Verification evidence
 
-On 13 December 2026, Lean 4.34.1 replayed 11,321 declarations for [47 theorems](scripts/roots.txt).
+On 13 December 2026, Lean 4.34.1 replayed 11,431 declarations for [65 theorems](scripts/roots.txt).
 The only axioms used were `Classical.choice`, `Quot.sound` and `propext`.
 The [verification record](research/verification.md) explains exactly what
 was checked, including how the pinned challenge was compared with the solution.
 
-* **Current build** · [Full macOS log](results/verification.txt) · [GitHub Actions on main](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/workflows/formal.yml?query=branch%3Amain)
+* **Current build** · [macOS checks and standalone rerun](results/verification.txt) · [GitHub Actions on main](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/workflows/formal.yml?query=branch%3Amain)
+* **Previous 47-theorem runs** · [Linux](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/runs/49116846308) · [macOS](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/blob/5850627d7aa52ec1e6b0a36062bcc489e5a6c187/results/verification.txt)
 * **Original 46-theorem runs** · [Linux](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/runs/49110778128) · [macOS](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/blob/0405036e59bd258100bca21f41f835635aabb9db/results/verification.txt)
 * **Source checks** · [Pinned files](sources/lock.json) · [Interface comparison](results/pin-check.txt) · [Upstream build](results/upstream-build.txt)
 * **Kernel checks** · [Exact axioms](results/axioms.tsv) · [Replay](results/kernel.txt) · [Standalone check](results/standalone.txt)

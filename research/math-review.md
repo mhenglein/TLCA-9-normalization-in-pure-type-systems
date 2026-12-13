@@ -37,6 +37,11 @@ even when the only lengths to a normal form are two and four.
 
 The reviewer also checked the typed example in the [LaTeX paper](../paper/normalization.tex).
 Giving the head variable `g` three arguments of type `U` makes the example
-typable using the product rule `(V,V,V)`. The example is a paper calculation.
-Lean proves the general equality of finishing lengths without a typing
-hypothesis.
+typable using the product rule `(V,V,V)`. The general equality of finishing
+lengths holds without a typing hypothesis.
+
+A follow-up review compared the displayed reductions with
+[Worked.lean](../formal/TLCA9/Worked.lean). It checked the indices of
+`x`, `g` and `u`, the two possible first steps and the count of pending
+copies. This covers all six orders of reducing the three copies. The proof
+of the exact lengths uses no normalization assumption on the system.

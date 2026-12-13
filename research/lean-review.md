@@ -35,6 +35,18 @@ parent. The reviewer checked the working-directory change in
 [env.sh](../scripts/env.sh) and withdrew the concern. The final scripts
 use absolute paths based on the project root for dependency setup.
 
+## Review of the examples
+
+A follow-up reviewer checked the imports, the list of 65 theorems and
+the standalone build order. The reviewer confirmed that the two relaxed
+rules in [Restrictions.lean](../formal/TLCA9/Restrictions.lean) each
+produce an infinite path from a typed normal term. The paper states the
+scope of `changed_iff` for the example's sort set.
+
+The reviewer also checked [Notation.lean](../formal/TLCA9/Notation.lean).
+The round trip preserves the indexed reading. The paper now specifies
+this convention for renaming and the separate tag for extra free names.
+
 **Verdict.** No material gap, mismatch, variable capture or circular
 dependency was found. The original proof and local additions remain
 distinct. See [the verification record](verification.md).

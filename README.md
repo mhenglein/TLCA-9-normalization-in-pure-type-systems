@@ -1,28 +1,30 @@
 # TLCA 9. Weak versus strong normalization in pure type systems
 
-[TLCA Problem 9](https://tlca.di.unito.it/opltlca/opltlcasu16.html) asks
-whether weak normalization implies strong normalization.
+[TLCA Problem 9](https://tlca.di.unito.it/opltlca/opltlcasu16.html)
+asks whether weak normalization implies strong normalization.
 
 **Yes, for full β reduction.** If every legal expression in every valid context
 has **some** path to a normal form, then **every** reduction path terminates.
 The hypothesis covers the whole system.
 
 [OpenAI proved the general theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Computability/TypeSystem/Normalization.lean#L82).
-This project states the problem independently in Lean, proves the two
-statements equivalent and replays OpenAI's proof. It covers arbitrary sorts,
-open contexts and multiple outputs for both axioms and product rules.
+We replayed OpenAI's proof and proved that our [independent Lean statement](formal/TLCA9/Statement.lean#L88-L95)
+is equivalent. Both cover arbitrary sorts, open contexts and multiple
+outputs for both axioms and product rules.
 
 [Paper (PDF)](paper/normalization.pdf) ·
 [Editable LaTeX](paper/normalization.tex) ·
-[Read on GitHub](paper/normalization.md) ·
-[See the Lean statement](formal/TLCA9/Statement.lean#L88-L95) ·
-[Find each theorem and its checks](STATE.md)
+[Lean proof](formal/TLCA9.lean#L10) ·
+[Verification guide](STATE.md) ·
+[Run the checks](#check-the-proof)
 
-## Why annotations matter
+**What’s new.** Lean now checks all five numbered results, the worked
+examples and the counterexamples. The [two-path example](formal/TLCA9/Worked.lean#L157-L210)
+can reach normal form in exactly two or four steps. Three steps are
+possible, but never end in normal form.
 
-In `λy:((λz:U. z) x). y`, the body `y` is already normal. The type of `y`
-still reduces, giving `λy:x. y`. The [Lean example](formal/TLCA9/Examples.lean)
-checks this step in a system where a single input can have two output sorts.
+**Scope.** We found no gap in the β proof. A shorter independent proof
+and a computable bound for a suitable typed subclass remain open here.
 
 ## Further results
 
@@ -32,12 +34,15 @@ checks this step in a system where a single input can have two output sorts.
 * **Changing inputs.** Before each β step, each free variable occurrence
   may independently receive any normal term whose root is not a lambda.
   This preserves weak and strong normalization, all finite prefix lengths
-  and the [exact lengths to a normal form](paper/normalization.md#which-lengths-reach-a-normal-form).
-  For example, a term can finish in two or four steps but never three.
+  and the [exact lengths to a normal form](formal/TLCA9/Dynamics.lean#L111).
 * **A common bound.** For any system that passes the tests, one function
   bounds the number of steps from a legal expression, even with changing
   inputs. It depends only on the initial depth, including annotations.
   The proof gives no algorithm for computing the bound.
+
+The [annotation example](formal/TLCA9/Examples.lean) shows why types count.
+In `λy:((λz:U. z) x). y`, the body `y` is normal. Its type still reduces,
+giving `λy:x. y`.
 
 ## Check the proof
 
@@ -56,7 +61,7 @@ Omit `--online` to skip the comparison against the 41 files on GitHub.
 
 [GitHub Actions](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/workflows/formal.yml)
 checks the sources, builds all 33 original modules, compares the axioms for
-47 theorems and replays their dependencies in a fresh Lean kernel.
+65 theorems and replays their dependencies in a fresh Lean kernel.
 
 For a smaller check with only Lean and Bash, run `bash scripts/standalone.sh`.
 It verifies the independent definitions, examples, depth bound and changing

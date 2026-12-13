@@ -3,18 +3,20 @@ OpenAI 0a7d702ba75db81ba09de7600adeefcd637588c1 41 pinned files verified online
 Exact challenge definitions and theorem header matched. The placeholder is outside Lean sources.
 Solution reaches all 33 original modules. No proof placeholders in built sources.
 All 9 dependency revisions and Lean toolchain match the upstream pins.
-importGraph e928b72544873815af278d38681b31c0293588e3
-plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
 LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
+plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
+importGraph e928b72544873815af278d38681b31c0293588e3
 mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
-proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
 aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
 batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
 Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
-Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
-✔ [8936/8967] Built TLCA9.Dynamics (1.1s)
-✔ [8966/8967] Built TLCA9 (193s)
-Build completed successfully (8967 jobs).
+✔ [8935/8941] Built TLCA9.Restrictions (934ms)
+✔ [8937/8944] Built TLCA9.Worked (1.5s)
+✔ [8940/8970] Built TLCA9.Notation (1.5s)
+✔ [8969/8970] Built TLCA9 (77s)
+Build completed successfully (8970 jobs).
 OAI.PureTypeSystem.weak_implies_strong	Classical.choice, Quot.sound, propext
 OAI.PureTypeSystem.relational_exclusion	Classical.choice, Quot.sound, propext
 OAI.PureTypeSystem.normalization_of_finite_exclusion	Classical.choice, Quot.sound, propext
@@ -62,7 +64,25 @@ TLCA9.Examples.branches
 TLCA9.Examples.strict	
 TLCA9.Examples.normal_start	
 TLCA9.Examples.forbidden_payload	
-TLCA9: 47 roots, 11321 declarations, axioms [Classical.choice, Quot.sound, propext]
+TLCA9.Named.read_render	Quot.sound, propext
+TLCA9.Named.canonical	Quot.sound, propext
+TLCA9.admits_iff	
+TLCA9.Examples.named_examples	
+TLCA9.Examples.toy_rules	
+TLCA9.Examples.annotation_exact	
+TLCA9.Examples.shape_example	propext
+TLCA9.Examples.raw_weak_not_strong	
+TLCA9.Examples.changed_iff	
+TLCA9.Examples.reducible_input	
+TLCA9.Examples.lambda_input	
+TLCA9.Examples.MissingLength.typing	
+TLCA9.Examples.MissingLength.first_steps	
+TLCA9.Examples.MissingLength.paths	
+TLCA9.Examples.MissingLength.exact_lengths	
+TLCA9.Examples.MissingLength.exact_input_lengths	Quot.sound, propext
+TLCA9.Examples.MissingLength.prefix_bound	Quot.sound, propext
+TLCA9.Examples.MissingLength.missing_three	Quot.sound, propext
+TLCA9: 65 roots, 11431 declarations, axioms [Classical.choice, Quot.sound, propext]
 checked OAI.PureTypeSystem.weak_implies_strong
 checked OAI.PureTypeSystem.relational_exclusion
 checked OAI.PureTypeSystem.normalization_of_finite_exclusion
@@ -110,12 +130,36 @@ checked TLCA9.Examples.branches
 checked TLCA9.Examples.strict
 checked TLCA9.Examples.normal_start
 checked TLCA9.Examples.forbidden_payload
+checked TLCA9.Named.read_render
+checked TLCA9.Named.canonical
+checked TLCA9.admits_iff
+checked TLCA9.Examples.named_examples
+checked TLCA9.Examples.toy_rules
+checked TLCA9.Examples.annotation_exact
+checked TLCA9.Examples.shape_example
+checked TLCA9.Examples.raw_weak_not_strong
+checked TLCA9.Examples.changed_iff
+checked TLCA9.Examples.reducible_input
+checked TLCA9.Examples.lambda_input
+checked TLCA9.Examples.MissingLength.typing
+checked TLCA9.Examples.MissingLength.first_steps
+checked TLCA9.Examples.MissingLength.paths
+checked TLCA9.Examples.MissingLength.exact_lengths
+checked TLCA9.Examples.MissingLength.exact_input_lengths
+checked TLCA9.Examples.MissingLength.prefix_bound
+checked TLCA9.Examples.MissingLength.missing_three
 Fresh kernel replay passed.
+The combined run reached its 20-minute limit during standalone leanchecker.
+The nine standalone modules had compiled. The full proof replay above passed.
+The following standalone run used a clean git archive of 6bedc467daf81893ee9796f2da7668f8f8cdc20b.
 built TLCA9.Statement
 built TLCA9.Examples
 built TLCA9.Shape
 built TLCA9.Bounds
 built TLCA9.Inputs
 built TLCA9.Dynamics
-replaying TLCA9.Dynamics with --fresh
+built TLCA9.Worked
+built TLCA9.Restrictions
+built TLCA9.Notation
+replaying TLCA9.Notation with --fresh
 Stock leanchecker fresh replay passed.

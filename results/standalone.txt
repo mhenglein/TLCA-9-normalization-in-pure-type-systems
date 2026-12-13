@@ -1,2 +1,11 @@
-replaying TLCA9.Dynamics with --fresh
-OK
+built TLCA9.Statement
+built TLCA9.Examples
+built TLCA9.Shape
+built TLCA9.Bounds
+built TLCA9.Inputs
+built TLCA9.Dynamics
+built TLCA9.Worked
+built TLCA9.Restrictions
+built TLCA9.Notation
+replaying TLCA9.Notation with --fresh
+Stock leanchecker fresh replay passed.
