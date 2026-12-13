@@ -1,32 +1,42 @@
-# Project state
+# Proof and verification guide
 
-Verification on 13 December 2026.
+The [original question](research/problem.md) concerns all legal expressions in
+a pure type system. Weak normalization (WN) means there is a finite path to
+a normal form. Strong normalization (SN) rules out every infinite path.
 
-**C1 and C2.** The β theorem is OpenAI's existing result. An independent
-formulation of [TLCA 9](research/problem.md) has been proved equivalent in Lean.
-The original 33 modules and the local development compiled. A fresh kernel
-accepted all 11,315 dependencies and target declarations for 46 theorems.
+## Where to find each proof
 
-**C3 to C6.** The local Lean proofs cover the single-redex criterion, a bound
-by complete syntax depth and β with independently changing free inputs.
-The latter gives infinitely many possible successors while preserving every
-possible finite prefix length. The raw extensions use Lean's base library
-only. The system theorem uses OpenAI's normalization proof.
+The identifiers refer to the [research plan](research/plan.md).
+The [mathematical note](paper/normalization.md) gives the arguments in order.
 
-| Evidence | What to inspect |
-|---|---|
-| [Mathematical note](paper/normalization.md) | Statement, worked example, proof and scope |
-| [Claim index](research/INDEX.md) | Individual results and dependencies |
-| [Verification design](research/verification.md) | Kernel and source checks, limits |
-| [Complete run](results/verification.txt) | Final online source verification, build, 46 reports and both fresh replays |
-| [Pinned source check](results/pin-check.txt) | Full upstream SHA and interface comparison |
-| [Upstream build](results/upstream-build.txt) | All 33 unmodified proof modules |
-| [Axiom table](results/axioms.tsv) | Exact per-theorem axiom lists |
-| [Kernel replay](results/kernel.txt) | Theorem names and size of the dependency closure |
-| [Base-library check](results/standalone.txt) | Independent stock fresh replay |
-| [Mathematical review](reviews/mathematics.md) | Original objection, resolution and scope |
-| [Lean review](reviews/lean.md) | Formalization, kernel boundaries and follow-up |
+| Claim | Result | Lean proof |
+|---|---|---|
+| C1 | OpenAI's full β theorem for arbitrary specifications | [`weak_implies_strong`](formal/OAI/Computability/TypeSystem/Normalization.lean#L82) |
+| C2 | The independent statement is equivalent in both directions | [Definitions](formal/TLCA9/Statement.lean), [translation](formal/TLCA9/Bridge.lean), [`problem_iff`](formal/TLCA9/Transfer.lean#L11), [`problem9`](formal/TLCA9.lean#L10) |
+| C3 | The one-redex tests characterize WN and hence SN | [Test proof](formal/TLCA9/Tests.lean), [`tests_iff`](formal/TLCA9/Transfer.lean#L61), [`tests_iff_strong`](formal/TLCA9.lean#L47) |
+| C4 | One function of annotated depth bounds runs from strongly normalizing raw terms | [Shapes](formal/TLCA9/Shape.lean), [`depth_bound`](formal/TLCA9/Bounds.lean#L157) |
+| C5 | Independent changes to free inputs preserve WN, SN and every finite prefix length | [Substitution](formal/TLCA9/Inputs.lean), [runs and examples](formal/TLCA9/Dynamics.lean) |
+| C6 | The tests imply the same bound with changing inputs | [`input_uniform`](formal/TLCA9.lean#L70), [`input_bgk`](formal/TLCA9.lean#L75) |
 
-No gap was found in the general β proof. The extensions provide additional
-theorems. No shorter independent proof of the main implication or priority
-claim is offered. βη and K are separate, unverified here. The reviews were internal model checks.
+The proof of equivalence in C2 is independent of C1. C3 first derives WN
+using only typing and reduction lemmas. C4 and C5 use only Lean's base library.
+The [examples](formal/TLCA9/Examples.lean) check capture avoidance,
+reduction in annotations and nonfunctional rules. [Further examples](formal/TLCA9/Dynamics.lean#L95)
+show infinite branching and what fails if inputs may be lambdas.
+
+## Verification evidence
+
+On 13 December 2026, Lean 4.34.1 replayed 11,315 declarations for 46 theorems.
+The only axioms used were `Classical.choice`, `Quot.sound` and `propext`.
+The [verification record](research/verification.md) explains exactly what
+was checked, including how the pinned challenge was compared with the solution.
+
+* **Current build** · [GitHub Actions on main](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/workflows/formal.yml?query=branch%3Amain)
+* **Original runs** · [Linux](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/runs/49110778128) · [macOS](results/verification.txt)
+* **Source checks** · [Pinned files](sources/lock.json) · [Interface comparison](results/pin-check.txt) · [Upstream build](results/upstream-build.txt)
+* **Kernel checks** · [Exact axioms](results/axioms.tsv) · [Replay](results/kernel.txt) · [Standalone check](results/standalone.txt)
+* **Internal model reviews** · [Mathematics](research/math-review.md) · [Lean](research/lean-review.md)
+
+No gap or shorter independent proof of C1 was found. The test family may
+be infinite. A computable rate for a suitable typed subclass remains a
+separate question. The reviews do not constitute external peer review.

@@ -5,8 +5,8 @@ digests and original paths. The historical sources and the preprint are
 linked below. The repository omits their local reading copies.
 The [Apache 2.0 license](../formal/OAI/LICENSE) covers the unchanged
 OpenAI files under `formal/OAI/` and `sources/openai/`, and the pinned
-`formal/lean-toolchain`. The links inside the frozen scope note use the
-original repository's layout. Follow the links below to open them.
+`formal/lean-toolchain`. The [scope snapshot](openai/245.md.txt) preserves
+the upstream bytes as plain text. Its working links appear below.
 
 ## Question and prior work
 

@@ -50,7 +50,7 @@ def main():
         'definition_names': [],
         'permitted_axioms': ['propext','Quot.sound','Classical.choice'],
         'enable_nanoda': False}, 'unexpected comparator configuration')
-    check('](../ComparatorChallenges/TypeSystemNormalization.lean)' in (src/'245.md').read_text(),
+    check('](../ComparatorChallenges/TypeSystemNormalization.lean)' in (src/'245.md.txt').read_text(),
           'family 245 link')
     chal = (src/'TypeSystemNormalization.lean.txt').read_text()
     basic = (proof/'Basic.lean').read_text()

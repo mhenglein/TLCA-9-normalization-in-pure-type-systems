@@ -2,10 +2,10 @@
 
 ## Which theorem is being checked?
 
-The [scope note](../sources/openai/245.md) names
-`ComparatorChallenges.TypeSystemNormalization`. Its final placeholder is
-part of the public test specification. The
-[challenge JSON](../sources/openai/TypeSystemNormalization.json) asks for
+OpenAI's [scope note](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/245.md)
+links to [the challenge](../sources/openai/TypeSystemNormalization.lean.txt).
+The placeholder at the end of that file belongs to the public test specification.
+The [challenge JSON](../sources/openai/TypeSystemNormalization.json) asks for
 `OAI.PureTypeSystem.weak_implies_strong` in
 `OAI.Computability.TypeSystem.Normalization`. It lists no separate definition
 targets and disables Nanoda.
@@ -71,7 +71,8 @@ chosen in the universal theorem.
   and build hooks do not enter this build.
 * The [proof sources](../formal/OAI/Computability/TypeSystem) are byte-for-byte
   upstream. The 41-file upstream comparison re-fetches all source files,
-  metadata, license and paper at the full Git revision. A fresh checkout includes 40 files from this pin.
+  metadata, license and paper at the full Git revision. A fresh checkout
+  includes 40 files from this pin.
   The paper, thesis and TLCA webpage are linked in [the source notes](../sources/README.md).
   If local copies are present at the paths in the manifest, the checker
   verifies those too. Only the OpenAI files are fetched with `--online`.

@@ -1,84 +1,69 @@
 # TLCA 9. Weak versus strong normalization in pure type systems
 
-[TLCA Problem 9](https://tlca.di.unito.it/opltlca/opltlcasu16.html)
-asks whether weak normalization of a pure type system implies strong
-normalization. If every legal expression has **some** path to a normal form,
-must **every** reduction path terminate?
+[TLCA Problem 9](https://tlca.di.unito.it/opltlca/opltlcasu16.html) asks
+whether weak normalization implies strong normalization.
 
-**Yes for full β.** [OpenAI's theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Computability/TypeSystem/Normalization.lean#L82)
-proves the general case. The hypothesis covers all legal expressions in all
-valid contexts. The theorem allows arbitrary sort sets and nonfunctional
-axioms and product rules. Reduction includes type annotations.
+**Yes, for full β reduction.** If every legal expression in every valid context
+has **some** path to a normal form, then **every** reduction path terminates.
+The hypothesis covers the whole system.
 
-For example, `λy:((λz:U. z) x). y` can reduce to `λy:x. y` even though its
-body is already normal. The [worked example](paper/normalization.md#1-a-term-that-still-has-work-to-do)
-checks this step in a system where one input can have two output sorts.
+[OpenAI proved the general theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Computability/TypeSystem/Normalization.lean#L82).
+This project states the problem independently in Lean, proves the two
+statements equivalent and replays OpenAI's proof. It covers arbitrary sorts,
+open contexts and multiple outputs for both axioms and product rules.
 
-[Read the mathematical note and example](paper/normalization.md) ·
-[See the independent statement](formal/TLCA9/Statement.lean) ·
-[Inspect the final theorems](formal/TLCA9.lean) ·
-[Check status and evidence](STATE.md)
+[Read the proof and example](paper/normalization.md) ·
+[See the Lean statement](formal/TLCA9/Statement.lean#L88-L95) ·
+[Find each theorem and its checks](STATE.md)
 
-## What is added here
+## Why annotations matter
 
-* **Statement check.** A separate Lean development defines substitution at
-  an index, conversion by zigzags and SN by absence of infinite paths.
-  The [bridge](formal/TLCA9/Bridge.lean) proves both directions against the
-  original declarations. [Transfer](formal/TLCA9/Transfer.lean) proves
-  equivalence at the system level without importing the main theorem.
-* **A smaller test family.** It suffices to check WN of typable applications
-  of two normal lambdas in contexts of normal declarations. Each contains
-  just one redex. The tests characterize system WN. They can still be infinite in number.
-* **A larger reduction relation.** Before each contraction, individual free
-  occurrences may receive arbitrary normal terms other than lambdas. Choices
-  may differ even for two occurrences of the same variable. This adds infinitely
-  many possible outputs to a simple typed example. The possible finite run
-  lengths, WN and SN are exactly preserved on all raw terms.
-* **A uniform bound.** One classical bound depending only on initial
-  annotated tree depth works across all these systems, even with those
-  replacements. No algorithm for the bound is given.
+In `λy:((λz:U. z) x). y`, the body `y` is already normal. The type of `y`
+still reduces, giving `λy:x. y`. The [Lean example](formal/TLCA9/Examples.lean)
+checks this step in a system where a single input can have two output sorts.
 
-The main proof remains OpenAI's. No missing β proof was supplied by this
-project. See [attribution and scope](sources/README.md). Nothing here
-verifies βη or K, settles priority or represents external peer review.
+## Further results
 
-## Reproduce locally
+* **One-redex tests.** It suffices to find a normal form for every typable
+  application of two normal lambdas in a context of normal declarations.
+  Only the outer application can contract. There can be infinitely many tests.
+* **Changing inputs.** Before each β step, each free variable occurrence
+  may independently receive any normal term whose root is not a lambda.
+  This preserves weak and strong normalization and all possible finite
+  reduction lengths, even for untyped terms.
+* **A common bound.** For any system that passes the tests, one function
+  bounds the number of steps from a legal expression, even with changing
+  inputs. It depends only on the initial depth, including annotations.
+  The proof gives no algorithm for computing the bound.
 
-Use [Lean 4.34.1](https://github.com/leanprover/lean4/releases/tag/v4.34.1), Python 3.9 or newer, Bash, curl and Git.
-The first full build needs network access for the pinned dependencies and
-Mathlib cache. On x86-64 Linux or Apple silicon macOS, `bash scripts/bootstrap.sh`
-installs the pinned toolchain locally. On other platforms put it on PATH.
-From this directory run
+## Check the proof
+
+From the repository root on x86-64 Linux or Apple silicon macOS, run
 
 ```sh
-bash scripts/check.sh
+bash scripts/bootstrap.sh
+bash scripts/check.sh --online
 ```
 
-The Git checkout includes 40 pinned OpenAI files. Pass `--online` to
-fetch and compare all 41 upstream files, including the linked paper.
-The check verifies hashes and the comparator interface, checks exact Git
-revisions, builds the project, compares 46 axiom reports and replays the
-theorems with their dependencies from an empty Lean kernel. It also rebuilds
-the six base-library modules in a temporary directory and runs the stock
-fresh checker on their combined import. Run the last check alone with
+The first command installs [Lean 4.34.1](https://github.com/leanprover/lean4/releases/tag/v4.34.1)
+inside this project. Skip it if that release is on your PATH.
+Use Bash, Git, Python 3.9+ and curl. The installer also needs `shasum`
+and `tar` with Zstandard support. The first build downloads dependencies.
+Omit `--online` to skip the comparison against the 41 files on GitHub.
 
-```sh
-bash scripts/standalone.sh
-```
+[GitHub Actions](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/workflows/formal.yml)
+checks the sources, builds all 33 original modules, compares the axioms for
+46 theorems and replays their dependencies in a fresh Lean kernel.
 
-That command needs only the pinned Lean toolchain and Bash. It checks the
-independent syntax, examples, bound and changing-input proofs. The full
-system theorem needs the complete build. See [verification details](research/verification.md)
-for the trust boundary. All output and dependency checkouts stay under
-`.work/` and `formal/.lake/`. The scripts do not publish anything.
+For a smaller check with only Lean and Bash, run `bash scripts/standalone.sh`.
+It verifies the independent definitions, examples, depth bound and changing
+inputs. The main implication requires the full check.
 
-## Credit and license
+## Credit and scope
 
-Marcus Henglein's project uses Codex for the analysis, Lean proofs of
-the bridge and extensions, scripts, writing and internal reviews.
-[OpenAI](sources/README.md#exact-β-proof) supplied the original general proof.
-See [citation information](CITATION.cff) and [prior work](sources/README.md).
+Marcus Henglein used Codex for analysis, formalization, writing, tooling
+and internal reviews. This project makes no priority claim. It does not
+verify βη or the K conjecture.
 
-The [MIT license](LICENSE) applies to the original work here.
-The unchanged OpenAI files listed in [the source manifest](sources/lock.json)
-retain [Apache 2.0](formal/OAI/LICENSE).
+[Sources](sources/README.md) · [Citation](CITATION.cff) ·
+[MIT for this project](LICENSE) · [Apache 2.0 for OpenAI files](formal/OAI/LICENSE)

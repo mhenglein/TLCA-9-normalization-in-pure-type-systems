@@ -141,7 +141,7 @@
       "path": "lean/lean-toolchain",
       "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
     },
-    "sources/openai/245.md": {
+    "sources/openai/245.md.txt": {
       "path": "lean/docs/245.md",
       "sha256": "d05302b4c350e522680f61473d849ae2eae567d20a73da624948f533fee813f6"
     },

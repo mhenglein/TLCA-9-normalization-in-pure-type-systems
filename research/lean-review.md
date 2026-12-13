@@ -37,4 +37,4 @@ use absolute paths based on the project root for dependency setup.
 
 **Verdict.** No material gap, mismatch, variable capture or circular
 dependency was found. The original proof and local additions remain
-distinct. See [the verification record](../research/verification.md).
+distinct. See [the verification record](verification.md).
