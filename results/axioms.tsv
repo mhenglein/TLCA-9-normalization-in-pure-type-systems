@@ -45,3 +45,21 @@ TLCA9.Examples.branches
 TLCA9.Examples.strict	
 TLCA9.Examples.normal_start	
 TLCA9.Examples.forbidden_payload	
+TLCA9.Named.read_render	Quot.sound, propext
+TLCA9.Named.canonical	Quot.sound, propext
+TLCA9.admits_iff	
+TLCA9.Examples.named_examples	
+TLCA9.Examples.toy_rules	
+TLCA9.Examples.annotation_exact	
+TLCA9.Examples.shape_example	propext
+TLCA9.Examples.raw_weak_not_strong	
+TLCA9.Examples.changed_iff	
+TLCA9.Examples.reducible_input	
+TLCA9.Examples.lambda_input	
+TLCA9.Examples.MissingLength.typing	
+TLCA9.Examples.MissingLength.first_steps	
+TLCA9.Examples.MissingLength.paths	
+TLCA9.Examples.MissingLength.exact_lengths	
+TLCA9.Examples.MissingLength.exact_input_lengths	Quot.sound, propext
+TLCA9.Examples.MissingLength.prefix_bound	Quot.sound, propext
+TLCA9.Examples.MissingLength.missing_three	Quot.sound, propext

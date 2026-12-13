@@ -1,5 +1,5 @@
 import TLCA9.Transfer
-import TLCA9.Dynamics
+import TLCA9.Notation
 import OAI.Computability.TypeSystem.Normalization
 
 namespace TLCA9
