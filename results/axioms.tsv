@@ -29,6 +29,7 @@ TLCA9.uniform	Classical.choice, Quot.sound, propext
 TLCA9.Fill.pull	Quot.sound, propext
 TLCA9.Fill.push	Quot.sound, propext
 TLCA9.input_run_iff	Quot.sound, propext
+TLCA9.input_finishes_iff	Quot.sound, propext
 TLCA9.input_wn_iff	Quot.sound, propext
 TLCA9.input_sn_iff	Classical.choice, Quot.sound, propext
 TLCA9.input_uniform	Classical.choice, Quot.sound, propext

@@ -89,6 +89,42 @@ theorem input_sn_iff : InputSN x ↔ SN x := by
     obtain ⟨c,hc⟩ := (bounded_iff_sn _).mpr h
     exact Nat.not_succ_le_self c (hc _ (input_run_iff.mp (hh (c+1) 0)))
 
+/-- An exact length to a normal endpoint, rather than an arbitrary prefix. -/
+inductive Finishes (R : Term S → Term S → Prop) : Term S → Nat → Prop
+  | stop {m} : (∀ t, ¬R m t) → Finishes R m 0
+  | more {m t i} : R m t → Finishes R t i → Finishes R m (i+1)
+
+theorem Fill.finishes (e : Fill k x y) (r : Finishes Step y n) :
+    Finishes Step x n := by
+  induction r generalizing x with
+  | stop nf =>
+    apply Finishes.stop
+    intro t s
+    obtain ⟨u,h,_⟩ := e.push s
+    exact nf u h
+  | more s _ ih =>
+    obtain ⟨_,h,g⟩ := e.pull s
+    exact .more h (ih g)
+
+/-- Changing inputs preserves the exact lengths of terminating reductions.
+In particular a missing length between two attainable ones stays missing. -/
+theorem input_finishes_iff : Finishes InputStep x n ↔ Finishes Step x n := by
+  constructor
+  · intro h
+    induction h with
+    | stop nf => exact .stop (fun t s => nf t s.withInputs)
+    | more s _ ih =>
+      obtain ⟨_,e,r⟩ := s
+      exact e.finishes (.more r ih)
+  · intro h
+    induction h with
+    | stop nf =>
+      apply Finishes.stop
+      rintro _ ⟨_,e,s⟩
+      obtain ⟨_,h,_⟩ := e.pull s
+      exact nf _ h
+    | more s _ ih => exact .more s.withInputs ih
+
 namespace Examples
 open Term
 

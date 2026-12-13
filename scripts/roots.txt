@@ -29,6 +29,7 @@ TLCA9.uniform
 TLCA9.Fill.pull
 TLCA9.Fill.push
 TLCA9.input_run_iff
+TLCA9.input_finishes_iff
 TLCA9.input_wn_iff
 TLCA9.input_sn_iff
 TLCA9.input_uniform
