@@ -1,9 +1,13 @@
 # One-redex tests and changing inputs in pure type systems
 
+Marcus Henglein · 13 December 2026 · [PDF](normalization.pdf) · [LaTeX](normalization.tex)
+
 **TLCA Problem 9.** For full β reduction, the answer is yes. OpenAI proved the
 general theorem in 2026. This note checks its scope, proves an independent Lean
 formulation equivalent, and derives two refinements. One uses tests with a
-single redex. The other allows arbitrary changes to free inputs during reduction.
+single redex. The other lets each free occurrence receive a normal term
+whose root is not a lambda before each contraction. This preserves even
+the exact lengths to normal form.
 
 ## 1. A term that still has work to do
 
@@ -289,7 +293,46 @@ simulation reflects normal endpoints. Ordinary normal forms admit no new step.
 For SN, an infinite changing-input path would violate the ordinary length bound.
 The other direction again uses identity fillings. Apply Theorem 2 and Lemma 3. ∎
 
-Both restrictions have a purpose. Allow a reducible replacement for x, and
+### Which lengths reach a normal form?
+
+For a relation Q write `L_Q(m)` for the set of lengths n for which exactly
+n steps from m lead to a term with no Q-successor. This records more than
+the set of prefix lengths or the existence of one terminating path.
+
+**Corollary 5.** For every raw term, ordinary β and changing-input reduction
+have exactly the same sets of lengths to a normal form.
+
+**Proof.** Given Fₖ(m,u), lift an ordinary normalizing path from u to m,
+one step at a time. The lengths agree. At length zero, a step from m would
+push forward to a step from u, contradicting normality. For a positive
+length, pull back the first step and use induction on the resulting filling.
+
+Now induct on the length of a changing-input path to a normal form.
+At length zero there is no ordinary step because identity fillings are
+allowed. Otherwise write the first step as a filling of m to u followed
+by a contraction to v. Induction gives an ordinary normalizing path from
+v. Prepend the contraction and lift through the first filling. In the
+other direction use identity fillings throughout. Ordinary normal forms
+remain normal under the extended relation. ∎
+
+**A missing length.** In the system of section 1, extend the context by
+g ∶ U → U → U → U. Here the arrow denotes a nondependent product, formed
+using (V,V,V). With D = I x, put N = (λu:U. g u u u) D. The body has type
+U under u ∶ U, so the abstraction has type U → U and N has type U.
+
+    N → (λu:U. g u u u) x → g x x x
+    N → g D D D → g x D D → g x x D → g x x x
+
+These are the only first choices. Once there are three copies of D, any
+order requires exactly three more contractions. A prefix of length three
+exists, yet neither relation can finish in three steps. The two sets of
+finishing lengths are {2,4}. This example is a calculation on paper.
+Lean checks the general equality in
+[`input_finishes_iff`](../formal/TLCA9/Dynamics.lean#L111).
+
+### Why both restrictions matter
+
+Allow a reducible replacement for x, and
 repeatedly insert I x then contract back to x. Allow a normal lambda instead,
 and start with the typed normal application f x. Replace both variables by
 δ = λz:U. z z. The resulting δ δ contracts to itself. This is an untyped
@@ -320,3 +363,16 @@ study βη-conversion. [Villatoro, Theorem 1.1](https://hexagonmath.org/pdf/2612
 studies Barthe's K extension. Neither development is imported or verified here.
 The separate comparison between conversion systems in Geuvers 8.1.3 is
 also outside this claim.
+
+### Formal checks and authorship
+
+The [Lean sources at d7a3556](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/tree/d7a3556f2cde37f799dffcbd78367c94672e0ce4/formal)
+use Lean 4.34.1. The project compares the challenge definitions and theorem
+header with OpenAI’s solution and replays the dependencies of 47 theorems.
+All 33 original modules are unchanged. The checks permit only `propext`,
+`Quot.sound` and `Classical.choice`. The standalone check includes Corollary 5.
+The system results require the full build. We did not run the Comparator CLI
+or a second kernel implementation. See [the verification record](../research/verification.md).
+
+Marcus Henglein used Codex for analysis, formalization, writing and internal
+reviews. There was no external peer review.

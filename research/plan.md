@@ -38,3 +38,25 @@ final proof keeps an equality and inverts it before the head contraction.
 A draft of the axiom reporter requested an unsupported pretty-print option.
 The current reporter uses plain Lean output. None of these fixes changed
 the upstream proof.
+
+## C7. Exact lengths to normal form
+
+Distinguish a prefix from a completed reduction. The extra endpoint
+condition matters even for typed terms. Corollary 5 and
+[`input_finishes_iff`](../formal/TLCA9/Dynamics.lean#L111) prove that
+changing inputs preserves exactly which lengths can end in normal form.
+This uses C5's two simulations and no system normalization premise.
+
+## Publication checklist for every paper update
+
+Keep the independent verification of TLCA 9 and its extensions in scope.
+Distinguish OpenAI's proof from the results proved here. Keep unresolved
+questions and unverified variants separate.
+
+1. Update the editable LaTeX in `paper/` together with the reading copy.
+   Include all required local inputs and keep the build command in the README.
+2. Build the PDF from a clean source directory. Inspect every page, check
+   the references and compare the claims with the Lean results.
+3. Publish the source and matching PDF together on the public default branch.
+   Verify both files and their direct README links on GitHub before closing
+   the update.

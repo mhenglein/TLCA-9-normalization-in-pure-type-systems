@@ -12,7 +12,9 @@ This project states the problem independently in Lean, proves the two
 statements equivalent and replays OpenAI's proof. It covers arbitrary sorts,
 open contexts and multiple outputs for both axioms and product rules.
 
-[Read the proof and example](paper/normalization.md) ·
+[Paper (PDF)](paper/normalization.pdf) ·
+[Editable LaTeX](paper/normalization.tex) ·
+[Read on GitHub](paper/normalization.md) ·
 [See the Lean statement](formal/TLCA9/Statement.lean#L88-L95) ·
 [Find each theorem and its checks](STATE.md)
 
@@ -29,8 +31,9 @@ checks this step in a system where a single input can have two output sorts.
   Only the outer application can contract. There can be infinitely many tests.
 * **Changing inputs.** Before each β step, each free variable occurrence
   may independently receive any normal term whose root is not a lambda.
-  This preserves weak and strong normalization and all possible finite
-  reduction lengths, even for untyped terms.
+  This preserves weak and strong normalization, all finite prefix lengths
+  and the [exact lengths to a normal form](paper/normalization.md#which-lengths-reach-a-normal-form).
+  For example, a term can finish in two or four steps but never three.
 * **A common bound.** For any system that passes the tests, one function
   bounds the number of steps from a legal expression, even with changing
   inputs. It depends only on the initial depth, including annotations.
@@ -53,11 +56,24 @@ Omit `--online` to skip the comparison against the 41 files on GitHub.
 
 [GitHub Actions](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/actions/workflows/formal.yml)
 checks the sources, builds all 33 original modules, compares the axioms for
-46 theorems and replays their dependencies in a fresh Lean kernel.
+47 theorems and replays their dependencies in a fresh Lean kernel.
 
 For a smaller check with only Lean and Bash, run `bash scripts/standalone.sh`.
 It verifies the independent definitions, examples, depth bound and changing
 inputs. The main implication requires the full check.
+
+## Build the paper
+
+The LaTeX file includes the bibliography. From the repository root, use
+[Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0).
+The first run may download TeX packages.
+
+```sh
+SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode paper/normalization.tex
+```
+
+This writes `paper/normalization.pdf`. The fixed date makes repeat builds
+with the same TeX bundle reproducible.
 
 ## Credit and scope
 

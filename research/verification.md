@@ -40,6 +40,15 @@ is separate evidence.
 | Is a graph exclusion assumed? | `relational_exclusion` and `normalization_of_finite_exclusion` | The former discharges the latter's premise. |
 | Is the main proof circular? | Import structure below | None of the premises for the bridge, tests or raw extensions imports the final theorem. |
 
+## Exact lengths to a normal form
+
+[`Finishes R m n`](../formal/TLCA9/Dynamics.lean#L92-L95) counts exactly
+`n` steps from `m` to a term with no `R`-successor. A prefix may still have
+a successor. [`input_finishes_iff`](../formal/TLCA9/Dynamics.lean#L111)
+proves equality of these finishing lengths for both relations without a
+typing hypothesis. It uses `propext` and `Quot.sound`. The specific
+two-or-four-step example is a paper calculation.
+
 ## Dependency order
 
 The local [statement](../formal/TLCA9/Statement.lean) and five more
@@ -81,7 +90,7 @@ chosen in the universal theorem.
   requires exact equality with [the reviewed table](../results/axioms.tsv).
   Rows without a second value have no axiom dependencies. Axiom names refer
   to Lean's foundational principles, separate from the parameter A of a PTS.
-  Thirty of the 46 roots use all three permitted axioms. Five use only
+  Thirty of the 47 roots use all three permitted axioms. Six use only
   `Quot.sound` and `propext`. The eleven example theorems use none.
 * [Replay.lean](../scripts/Replay.lean) is a separate program. It reads full
   proof bodies, walks the transitive constants of the roots, includes mutual

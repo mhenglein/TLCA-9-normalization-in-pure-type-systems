@@ -27,3 +27,16 @@ subject reduction for the extended relation.
 The reviewer also checked the credit to prior authors and the separation of
 βη and K. The main BGK implication still relies on OpenAI. No priority
 conclusion follows from this review.
+
+## Follow-up on Corollary 5
+
+A separate internal model review checked the exact-length argument before
+reading [the Lean change](../formal/TLCA9/Dynamics.lean#L92-L126).
+The normal endpoint condition is essential. A prefix can have length three
+even when the only lengths to a normal form are two and four.
+
+The reviewer also checked the typed example in the [LaTeX paper](../paper/normalization.tex).
+Giving the head variable `g` three arguments of type `U` makes the example
+typable using the product rule `(V,V,V)`. The example is a paper calculation.
+Lean proves the general equality of finishing lengths without a typing
+hypothesis.

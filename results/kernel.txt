@@ -1,4 +1,4 @@
-TLCA9: 46 roots, 11315 declarations, axioms [Classical.choice, Quot.sound, propext]
+TLCA9: 47 roots, 11321 declarations, axioms [Classical.choice, Quot.sound, propext]
 checked OAI.PureTypeSystem.weak_implies_strong
 checked OAI.PureTypeSystem.relational_exclusion
 checked OAI.PureTypeSystem.normalization_of_finite_exclusion
@@ -30,6 +30,7 @@ checked TLCA9.uniform
 checked TLCA9.Fill.pull
 checked TLCA9.Fill.push
 checked TLCA9.input_run_iff
+checked TLCA9.input_finishes_iff
 checked TLCA9.input_wn_iff
 checked TLCA9.input_sn_iff
 checked TLCA9.input_uniform
