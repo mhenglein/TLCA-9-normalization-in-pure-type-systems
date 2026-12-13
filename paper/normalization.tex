@@ -1,47 +1,32 @@
-% Build from the repository root with Tectonic 0.17.0:
-% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode paper/normalization.tex
-% This single file includes the bibliography. No local styles or figures are needed.
-\documentclass[11pt,a4paper]{article}
-\usepackage[left=28mm,right=28mm,top=27mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=26pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{microtype,enumitem,xcolor,fancyhdr,titlesec}
-\usepackage[unicode,colorlinks=true,linktoc=all]{hyperref}
-\definecolor{ink}{HTML}{162F44}
-\definecolor{accent}{HTML}{036562}
-\definecolor{muted}{HTML}{495D6A}
-\hypersetup{pdftitle={One-redex tests and changing inputs in pure type systems},
-  pdfauthor={Marcus Henglein},pdfsubject={TLCA Problem 9. Weak versus strong normalization},
-  pdfkeywords={pure type systems, beta reduction, normalization, Lean 4},
-  linkcolor=accent,citecolor=accent,urlcolor=accent}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{muted}TLCA 9\quad Pure type systems}
-\fancyhead[R]{\small\sffamily\color{muted}One-redex tests and changing inputs}
-\fancyfoot[L]{\footnotesize\sffamily\color{muted}Marcus Henglein}
-\fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}
-\renewcommand{\headrulewidth}{0.35pt}
-\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-  \fancyfoot[R]{\small\sffamily\bfseries\color{ink}\thepage}}
-\titleformat{\section}{\Large\bfseries\color{ink}}{\color{accent}\thesection}{0.7em}{}
-\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}
-\titlespacing*{\section}{0pt}{1.1em}{0.55em}
-\titlespacing*{\subsection}{0pt}{0.85em}{0.35em}
-\setcounter{secnumdepth}{1}
-\setlist{leftmargin=1.7em,topsep=0.4em,itemsep=0.22em,parsep=0pt}
-\setlength{\parindent}{1.15em}
-\setlength{\parskip}{0.21em}
-\linespread{1.06}
-\setlength{\emergencystretch}{1.4em}
-\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
-\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+% Self-contained LaTeX source, including the bibliography.
+% In this directory with Tectonic 0.17.0, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode normalization.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={One-redex tests and changing inputs in pure type systems},
+  pdfauthor={Marcus Henglein},
+  pdfsubject={TLCA Problem 9. Weak versus strong normalization},
+  pdfkeywords={pure type systems, beta reduction, normalization, Lean 4}
+}
 \widowpenalty=10000
 \clubpenalty=10000
-\raggedbottom
-\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.55em}{}
-\theoremstyle{result}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
 \newcommand{\WN}{\mathsf{WN}}
 \newcommand{\SN}{\mathsf{SN}}
 \newcommand{\step}{\mathrel{\to_\beta}}
@@ -49,235 +34,292 @@
 \newcommand{\typ}[2]{#1\mathbin{:}#2}
 \newcommand{\lam}[3]{\lambda #1\mathbin{:}#2.\,#3}
 \newcommand{\prd}[3]{\Pi #1\mathbin{:}#2.\,#3}
-\newcommand{\term}[1]{\texttt{#1}}
+\newcommand{\idx}[1]{\mathsf{v}_{#1}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems}
 \newcommand{\revision}{6bedc467daf81893ee9796f2da7668f8f8cdc20b}
-\newcommand{\file}[1]{\href{\repo/blob/\revision/formal/TLCA9/#1.lean}{\term{#1.lean}}}
-\newcommand{\mainfile}{\href{\repo/blob/\revision/formal/TLCA9.lean}{\term{TLCA9.lean}}}
 \newcommand{\upstream}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\decl}[3]{\href{\repo/blob/\revision/formal/TLCA9/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\mainthm}[2]{\href{\repo/blob/\revision/formal/TLCA9.lean\#L#1}{\texttt{#2}}}
+
+\title{One-redex tests and changing inputs\\in pure type systems}
+\author{Marcus Henglein}
+\date{13 December 2026}
+
 \begin{document}
-\thispagestyle{first}
-\noindent{\small\sffamily\bfseries\color{accent}TLCA PROBLEM 9\quad\textperiodcentered\quad WEAK VERSUS STRONG NORMALIZATION}
-\par\vspace{0.8em}
-\noindent{\LARGE\bfseries\color{ink}One-redex tests and changing inputs\\[2pt]
-in pure type systems\par}
-\vspace{0.55em}
-\noindent{\sffamily Marcus Henglein\hfill\color{muted}13 December 2026}
-\par\vspace{0.55em}
-\noindent{\color{accent}\rule{\linewidth}{0.8pt}}
-\par\vspace{0.2em}
-\noindent\textbf{Abstract.}
-If every legal expression of a pure type system has some path to a normal
-form, must every reduction path terminate? OpenAI proved that the answer
-is yes for full $\beta$ reduction~\cite{openai}. We state the question
-independently in Lean and prove the two statements equivalent. We then show
-that it suffices to normalize applications of two normal abstractions in
-contexts of normal declarations. We also allow each free occurrence to
-receive a new normal term with a non-lambda root before each contraction.
-Even though this may give infinitely many successors, it preserves all
-possible lengths of reduction prefixes and all lengths to a normal form.
-For systems satisfying the tests, one classical bound on run length
-depends only on the initial annotated depth.
+\maketitle
 
-\section{A term that still has work to do}\label{sec:example}
+\begin{abstract}
+OpenAI proved that weak normalization implies strong normalization for
+every pure type system with full $\beta$-reduction. We give an independent
+formulation in Lean and prove it equivalent to the one used in that
+proof. We then show that it suffices to test typable applications of two
+normal abstractions in contexts of normal declarations. We also study a
+reduction in which each free occurrence may receive a different normal
+term with a non-lambda root before each contraction. This can give a
+term infinitely many successors, yet it preserves exactly the possible
+lengths of reduction prefixes and of reductions to normal form. In systems
+that pass the tests, a single classical bound on these lengths depends
+only on the initial depth, including annotations.
+\end{abstract}
 
-Take sorts $U,V,W$ with two axioms $\typ U V$ and $\typ U W$ and no
-axioms above $V$ or $W$. A product with input sorts $(V,V)$ or $(U,U)$
-may have either output sort $V$ or $W$. In the context $\typ x U$ put
+\section{Introduction}\label{sec:intro}
+
+Suppose that every legal expression of a pure type system has a normal
+form. Can a different choice of redexes give an infinite reduction?
+Barendregt, Geuvers and Klop posed this question, recorded as TLCA
+Problem~9 by S{\o}rensen~\cite{tlca}. OpenAI's theorem~\cite{openai}
+rules out such a reduction for full $\beta$-reduction. Its hypothesis
+concerns a whole system. Writing $\mathcal L_P$ for the legal expressions
+of a specification $P$, the assertion for $P$ is
+\begin{equation}\label{eq:bgk}
+  \bigl(\forall m\in\mathcal L_P,\ \WN(m)\bigr)
+    \quad\Longrightarrow\quad
+  \bigl(\forall m\in\mathcal L_P,\ \SN(m)\bigr).
+\end{equation}
+Here $\WN(m)$ means that some finite path, possibly empty, ends in a
+normal form. The assertion $\SN(m)$ excludes every infinite path from $m$.
+
+These two properties can differ for a single raw term. Put
+$\delta=\lam z U {z\,z}$. The term $(\lam z U U)\,(\delta\,\delta)$
+reduces to $U$ in one step, but repeatedly contracting the argument
+$\delta\,\delta$ gives an infinite path. This example makes no typing
+claim. It illustrates why normalizing the children of an application can
+lose information about infinite reductions.
+
+\subsection{The two uses of normal arguments}
+
+Consider an application after both children have reached normal form.
+A contraction at the root substitutes the argument into a normal body.
+If the argument is not an abstraction, the substitution cannot put a
+lambda in function position. Thus only an application of two normal
+abstractions can require further work after this contraction. We use this
+observation to obtain weak normalization from tests with one redex
+(\cref{th:tests}). Only then do we appeal to~\eqref{eq:bgk}.
+
+The same observation suggests varying the free inputs during reduction.
+An inserted normal term with a non-lambda root neither contains a redex
+nor supplies the head of a new one. We prove that one can match
+contractions in both directions, even when a contraction duplicates or
+erases an input. This gives exact length results (\cref{th:inputs,cor:finishes}).
+A separate argument collapses the labels of free leaves and gives a
+bound uniform over all specifications (\cref{lem:depth}).
+
+\subsection{Reduction in annotations}
+
+\begin{example}[A step in an open term]\label{ex:annotation}
+Take the sort set $\mathbb N$ and write $U,V,W$ for $0,1,2$.
+The only axioms are $\typ U V$ and $\typ U W$. The product rules allow
+either $V$ or $W$ as output for each input pair $(V,V)$ and $(U,U)$,
+and no other triples. In the context $\typ x U$ let
 \[
   I=\lam z U z,\qquad D=I\,x,\qquad M=\lam y D y .
 \]
 Since $\typ U V$, the product $\prd z U U$ has both sorts $V$ and $W$.
-The identity $I$ has this product type, so $\typ D U$. As $U$ is
-a sort, $D$ may serve as a binder annotation. The rule $(U,U,V)$
-forms $\prd y D D$, which is the type of $M$.
+The identity $I$ has this product type, so $\typ D U$. As $U$ is a sort,
+$D$ may serve as a binder annotation. The rule $(U,U,V)$ forms
+$\prd y D D$, the type of $M$.
 
-The body $y$ is already normal. Its annotation still contains an application
-of a lambda, called a \emph{redex}. Contracting it gives
+The body $y$ is normal. The unique redex in $M$ lies in its annotation,
+and its contraction gives
 \[
-  \lam y {((\lam z U z)\,x)} y
-       \step \lam y x y .
+  \lam y {((\lam z U z)\,x)} y \step \lam y x y .
 \]
-The result has no further step. A procedure that ignores type annotations
-would have stopped one step too soon.
+The result is normal. Ignoring the annotation would stop one step too
+soon. This calculation needs no normalization hypothesis on the system.
+\end{example}
 
-\file{Examples} and \file{Notation} represent $U,V,W$ by $0,1,2$.
-They check both outputs of each relation, typing in the open context,
-the unique step and the normal endpoint. The proofs use no normalization
-assumption about this system.
+\section{The normalization theorem}\label{sec:question}
 
-\subsection{Two different quantifiers}
-Write $\WN(m)$ when some finite path from $m$, possibly empty, ends
-at a normal form. Write $\SN(m)$ when no infinite path starts at $m$.
-The hypothesis in TLCA Problem~9 covers \emph{every} legal expression
-in the system. If $\mathcal L_P$ is the set of legal terms for a
-specification $P$, the implication is
-\[
-    \bigl(\forall m\in\mathcal L_P,\ \WN(m)\bigr)
-      \quad\Longrightarrow\quad
-    \bigl(\forall m\in\mathcal L_P,\ \SN(m)\bigr).
-\]
-For a single raw term the implication fails. In \file{Restrictions},
-$(\lam z U U)\,(\delta\,\delta)$ with $\delta=\lam z U {z\,z}$ can erase
-its argument in one step or reduce that argument forever.
-
-\newpage
-\section{Exact question}\label{sec:question}
+\subsection{Terms, judgements and legality}
 
 A specification $P=(S,A,R)$ consists of a set of sorts $S$, a relation
 $A\subseteq S^2$ of sort axioms and a relation $R\subseteq S^3$ of
-product rules. Neither relation need be functional. The set $S$ may be
-infinite or empty. The grammar of raw terms is
+product rules. The set $S$ may be infinite or empty. Neither relation
+need be functional. Raw terms have the grammar
 \[
  m ::= x \mid s \mid m\,m \mid \lam x D m \mid \prd x D m
  \qquad (s\in S).
 \]
-A binder scopes over the body only. Full $\beta$ reduction contracts
-$(\lam x D b)\,a\step b[a/x]$ by capture-avoiding substitution
-at the root or inside either child of any binary constructor. A normal form
-has no step. Conversion is a finite zigzag of such steps on raw terms.
-Intermediate expansions need not have types.
+A binder scopes over the body only. A full $\beta$-step contracts
+$(\lam x D b)\,a\step b[a/x]$ by capture-avoiding substitution,
+either at the root or inside either child of an application, abstraction
+or product. A normal form admits no step. Conversion $=_{\beta}$ is a
+finite zigzag of these steps on raw terms. Intermediate expansions need
+not have types.
 
-The judgement $\Gamma\vdash\typ m T$ has seven rules. Extended contexts
-always use a fresh variable.
-\begin{enumerate}
-  \item If $(s,t)\in A$, derive $\vdash\typ s t$ in the empty context.
-  \item From $\Gamma\vdash\typ D s$, derive
-        $\Gamma,\typ x D\vdash\typ x D$.
-  \item With the same premise, carry each previous judgement into the extension.
-  \item Given $\Gamma\vdash\typ D i$ and $\Gamma,\typ x D\vdash\typ B j$,
-        form $\prd x D B$ at sort $k$ if $(i,j,k)\in R$.
-  \item Type $\lam x D b$ at $\prd x D B$ if
-        $\Gamma,\typ x D\vdash\typ b B$ and this product has a sort in $\Gamma$.
-  \item Apply a term of type $\prd x D B$ to an argument $a$ of type $D$
-        to obtain type $B[a/x]$.
-  \item Replace a type by a $\beta$-convertible type that has a sort in $\Gamma$.
-\end{enumerate}
+In the following rules, $i,j,k,s,t$ range over sorts and each context
+extension uses a fresh variable. Application associates to the left.
+\begin{gather*}
+  \frac{(s,t)\in A}{\vdash \typ s t}
+  \qquad
+  \frac{\Gamma\vdash\typ D s}{\Gamma,\typ x D\vdash\typ x D}
+  \qquad
+  \frac{\Gamma\vdash\typ m T \quad \Gamma\vdash\typ D s}
+       {\Gamma,\typ x D\vdash\typ m T}
+  \\[1.2ex]
+  \frac{\Gamma\vdash\typ D i \quad \Gamma,\typ x D\vdash\typ B j
+        \quad (i,j,k)\in R}
+       {\Gamma\vdash\typ{(\prd x D B)}{k}}
+  \qquad
+  \frac{\Gamma\vdash\typ{(\prd x D B)}{s}\quad
+        \Gamma,\typ x D\vdash\typ b B}
+       {\Gamma\vdash\typ{(\lam x D b)}{(\prd x D B)}}
+  \\[1.2ex]
+  \frac{\Gamma\vdash\typ f {(\prd x D B)}\quad \Gamma\vdash\typ a D}
+       {\Gamma\vdash\typ{f\,a}{B[a/x]}}
+  \qquad
+  \frac{\Gamma\vdash\typ m T \quad T =_\beta T'\quad \Gamma\vdash\typ{T'}s}
+       {\Gamma\vdash\typ m{T'}}
+\end{gather*}
 
-A valid context is finite. Each declaration type has a sort in its preceding
-prefix. A term is \emph{legal} if it occurs on either side of a derivable
-judgement. Only the chosen expression reduces. The context stays fixed.
+\begin{definition}\label{def:legal}
+A context is \emph{valid} if it is finite and each declaration type has
+a sort in its preceding prefix. An expression is \emph{legal} in
+$\Gamma$ if it occurs as the subject or the type of a derivable judgement
+in $\Gamma$. The set $\mathcal L_P$ is the union of these expressions
+over all valid contexts. Reduction acts on the chosen expression and
+leaves its context fixed.
+\end{definition}
 
-\begin{theorem}[OpenAI, $\beta$ case of Barendregt, Geuvers and Klop]\label{th:main}
+\begin{theorem}[OpenAI~\cite{openai}]\label{th:main}
 For every specification $P$, if every legal expression in every valid
-context is weakly normalizing, every such expression is strongly normalizing.
+context is weakly normalizing, every such expression is strongly
+normalizing.
 \end{theorem}
 
-\subsection{Why this is the historical statement}
+\subsection{Comparison with the historical formulation}
 
-Geuvers uses named variables and counts either side of a judgement
+This is the $\beta$ case of the Barendregt--Geuvers--Klop conjecture.
+Geuvers uses names and counts either side of a judgement
 \cite[Definitions 4.2.1--4.2.4 and 4.4.2, Conjecture 8.1.2]{geuvers}.
-Our independent calculus in \file{Statement} uses indices, as does OpenAI's.
-In \file{Notation}, a variable refers to the nearest matching name in a
-list, newest first. A binder adds its name for the body only. Extra free
-names in raw conversions have a separate tag.
+Both formal calculi use indices. A variable refers to the nearest matching
+name in a list, newest first. A binder adds its name for the body only.
+Extra free names in raw conversions carry a separate tag.
 
-For a list of length $k$, use the canonical names $k-1,\ldots,0$ and give
-the next binder name $k$. The lemma \term{read\_render} proves that every
-indexed term reads back unchanged. We identify spellings with the same
-indexed reading. The lemma \term{named\_examples} checks the named terms
-$M$ and $N$ of Sections~\ref{sec:example} and~\ref{sec:inputs}.
+For a list of length $k$, use canonical names $k-1,\ldots,0$ and give
+the next binder name $k$. Thus index $i<k$ has name $k-1-i$, and index
+$i\geq k$ has extra name $i-k$. Looking up these names recovers the
+original index. Induction on a raw term therefore recovers that term
+after printing and reading it. We identify spellings with the same
+indexed reading.
 
-A context in the thesis must admit a judgement. A derivation implies prefix
-validity. By \term{admits\_iff}, a valid context admits a judgement exactly
-when it is nonempty or $P$ has an axiom. Thus an empty context without
-axioms adds no legal terms. The lemma \term{typable\_iff} verifies the
-change of quantification without assuming a distinguished sort.
+In the thesis a context must admit a judgement. A derivation implies
+prefix validity. Every nonempty valid context admits the judgement for
+its last variable. The empty context admits a judgement exactly when
+there is an axiom, since every derivation contains an axiom instance.
+Thus the two conventions give the same legal expressions, even without
+a distinguished sort.
 
-\newpage
-\subsection{Proof by transfer}
+\subsection{Transfer between the two calculi}
 
-\begin{proof}[Proof of Theorem~\ref{th:main} in the independent formulation]
-The map in \file{Bridge} pairs the five constructors bijectively.
-Our syntax shifts indices at a cutoff and substitutes for one index.
-OpenAI uses renaming and simultaneous substitution. The two identities
-needed on variables are
+\begin{proof}[Proof of \cref{th:main} by transfer]
+Match each of the five constructors with its counterpart and translate
+contexts entry by entry. This gives a bijection. We shift indices at a
+cutoff and substitute for a single index. OpenAI uses renaming and
+simultaneous substitution. Our operations act on variables as follows.
 \[
-  \operatorname{shift}_k(i)=
-  \begin{cases} i & i<k,\\ i+1 & i\geq k,\end{cases}
+  \operatorname{shift}_k(\idx{i})=
+  \begin{cases} \idx{i} & i<k,\\ \idx{i+1} & i\geq k,\end{cases}
   \qquad
-  i[a/k]=
-  \begin{cases} i & i<k,\\ a & i=k,\\ i-1 & i>k.\end{cases}
+  \idx{i}[a/k]=
+  \begin{cases} \idx{i} & i<k,\\ a & i=k,\\ \idx{i-1} & i>k.\end{cases}
 \]
-Under a binder, raise the cutoff and shift the argument by one for the body.
-Leave the cutoff and argument unchanged for the annotation. Structural
-induction gives the two identities for all terms.
+Under a binder, raise the cutoff and shift the argument by one for the
+body. Leave both unchanged for the annotation. Structural induction
+identifies the two operations with the corresponding renaming and
+simultaneous substitution on all terms.
 
-Induct on the seven step rules in both directions, using substitution at
-the root. Concatenation and reversal identify zigzags with equivalence
-closure. Induction on the seven typing rules translates derivations.
-Induction on context formation and the two cases of legality translate
-the context and term predicates. Finite paths and normal endpoints agree.
-Infinite paths translate pointwise. To compare with accessibility, observe
-that an inaccessible term has an inaccessible successor. Repeated choice
-gives an infinite chain, whereas accessibility rules out any such chain.
+Induct on the seven step rules in both directions, using the substitution
+identity at the root. Concatenation and reversal identify conversion
+zigzags with equivalence closure. Induction on the seven typing rules
+translates derivations. Induction on context formation and the two
+cases of legality then translate the context and term predicates.
+Finite paths and normal endpoints agree. Infinite paths translate
+pointwise. To compare with accessibility, observe that an inaccessible
+term has an inaccessible successor. Repeated choice gives an infinite
+chain. Conversely, induction on accessibility rules out such a chain.
 
-Every specification has an exact counterpart. The lemma \term{problem\_iff}
-in \file{Transfer} proves equivalence before the main theorem is imported.
-Applying the pinned theorem gives \term{problem9} and \term{geuvers\_beta}
-in \mainfile. Regularity makes each expected type a literal sort or a
-sorted subject. A sort has no step, and subject reduction applies in the
-second case. Thus \term{legal\_step} preserves legality, and \term{both\_sides}
-covers expected types and declarations even if WN is assumed only of subjects.
+Every specification in either formulation has a counterpart with exactly
+the same relations. The preceding comparisons prove the equivalence of
+the two universal assertions independently of the normalization theorem.
+Applying OpenAI's theorem in its own formulation now gives~\eqref{eq:bgk}.
 \end{proof}
 
-\subsection{Where the original proof does the hard work}
+\begin{remark}
+Regularity makes each expected type a literal sort or a sorted subject.
+A sort has no step, and subject reduction applies in the second case.
+Thus a step preserves legality in the same context. Even if weak
+normalization is assumed only of subjects, the conclusion covers
+expected types and every declaration in its original prefix.
+\end{remark}
 
-The following is a guide to OpenAI's proof~\cite{openai}. The transfer
-above uses the entire argument.
+\subsection{The normalization argument used in the transfer}
 
-\smallskip\noindent\textbf{Finite restriction.}
-Failure of SN gives a bad typed application with SN children. Its derivation
-uses finitely many axiom and product tuples. Keep their endpoint sorts
-and send every other sort to a retained one, supplied by an axiom.
-This maps the derivation, including raw conversion, to a finite system
-and preserves each step. Inclusion followed by this retraction transfers WN.
+We recall where the unrestricted hypothesis enters OpenAI's
+proof~\cite{openai}. The transfer above relies on that entire proof.
 
-\smallskip\noindent\textbf{Candidates.}
-The sets of sorts classifying normal types form a finite graph. Domains
-are contravariant and codomains covariant, giving two edge signs.
-Propositions 20 and 21 propagate closure under typed applications over
-components. Proposition 22 gives an ordered fixed point when there is no
-odd signed cycle. Proposition 25 handles components without an internal
-product triple. Proposition 34 handles the rest by testing terms against
-argument stacks and transporting reduction through semantic substitution.
+\paragraph{Finite restriction.}
+Failure of strong normalization gives a nonterminating typed application
+with strongly normalizing children. Its derivation uses finitely many
+axiom and product tuples. Retain their endpoint sorts and send every
+other sort to a retained one supplied by an axiom. This maps the
+derivation, including raw conversion, into a finite system and preserves
+each step. Inclusion followed by this retraction transfers weak
+normalization to the finite system.
 
-\smallskip\noindent\textbf{Exclusion.}
-In a forbidden configuration, Proposition 57 builds a proof-mode term
-at a terminal formula. Erasing mode labels keeps annotations. WN gives a
-finite normalization of the open erasure. Lifting it by Lemma 35 leaves
-a proof-mode inhabitant with normal erasure, contradicting the descent
-of Lemma 58. The descent does not exclude data-mode inhabitants.
-Proposition 59 thus supplies the missing premise. In
-\href{\upstream/lean/OAI/Computability/TypeSystem/Normalization.lean}{\term{Normalization.lean}}
-the finite theorem takes this proved exclusion, and finite restriction
-yields the unrestricted result.
+\paragraph{Candidates.}
+The sets of sorts classifying normal types form the vertices of a finite
+graph. Domains are contravariant and codomains covariant, giving two
+edge signs. Propositions~20 and~21 of~\cite{openai} propagate closure
+under typed applications over components. Proposition~22 gives an
+ordered fixed point when there is no odd signed cycle. Proposition~25
+handles components without an internal product triple. Proposition~34
+handles the remaining components by testing terms against argument
+stacks and transporting reduction through semantic substitution.
 
-\newpage
-\section{A smaller family of tests}\label{sec:tests}
+\paragraph{Exclusion.}
+In a forbidden configuration, Proposition~57 of~\cite{openai} constructs
+a proof-mode term at a terminal formula. Erasing mode labels retains
+annotations. Weak normalization gives a finite normalization of the
+open erasure. Lifting it by Lemma~35 leaves a proof-mode inhabitant
+with normal erasure, contradicting the descent of Lemma~58. That
+descent does not exclude data-mode inhabitants. Proposition~59 therefore
+discharges the exclusion premise of the finite theorem. Finite
+restriction yields the unrestricted result.
 
+\section{One-redex tests}\label{sec:tests}
+
+\begin{definition}\label{def:test}
 Call a context \emph{normal} if all its stored declarations are normal.
-Test just the typable applications in such contexts of the form
+A \emph{test} is a typable application in such a context of the form
 \[
       (\lam x A b)\,(\lam y D d),
 \]
 where both abstractions are normal, including their annotations. Each test
 contains exactly one redex. It passes if some finite reduction reaches a
-normal form. There may be infinitely many tests.
+normal form.
+\end{definition}
+
+The family of tests may be infinite. We say a system is weakly or
+strongly normalizing when the corresponding property holds for every
+legal expression.
 
 \begin{theorem}\label{th:tests}
-All tests pass if and only if the system is WN, hence if and only if
-it is SN. If any legal term starts an infinite reduction, a test in the
+All tests pass if and only if the system is weakly normalizing,
+hence if and only if it is strongly normalizing. If any legal
+term starts an infinite reduction, a test in the
 same system has no normal form, possibly in another context or at a
 different type.
 \end{theorem}
 
 \begin{proof}
 Assume all tests pass. We first explain how to change the context, then
-prove WN for subjects and finally discharge the context assumption.
+prove weak normalization for subjects and finally discharge the context
+assumption.
 
-\smallskip\noindent\emph{Normalizing a context.}
-Suppose each declaration of $\Gamma$ is WN. Normalize the declarations
+\paragraph{Normalizing a context.}
+Suppose each declaration of $\Gamma$ is weakly normalizing.
+Normalize the declarations
 in prefix order while maintaining a typed identity substitution from the
 original context into the new one. When $D$ has sort $s$, transport its
 typing by this substitution. If $D$ reduces to normal $D'$, subject
@@ -287,12 +329,12 @@ the transported $D$ has a sort. The old variables weaken, extending the
 typed identity. We can therefore transport the original judgement into
 the normal context without changing the subject or expected type.
 
-\smallskip\noindent\emph{Normalizing a subject.}
+\paragraph{Normalizing a subject.}
 Induct on syntax for every typable subject whose context declarations
-are WN. A variable or sort is normal. For either binder, generation gives
-a sorted domain. Normalize it by induction. Its WN lets us use the body
-induction in the original extended context. Combine the two paths
-under the binder.
+are weakly normalizing. A variable or sort is normal. For either binder,
+generation gives a sorted domain. Normalize it by induction. This supplies
+the missing premise for induction on the body in the original extended
+context. Combine the two paths under the binder.
 
 For $f\,a$, generation gives typings of $f$ and $a$. Normalize them by
 induction to $g$ and $c$. Subject reduction types $g\,c$.
@@ -307,263 +349,403 @@ induction to $g$ and $c$. Subject reduction types $g\,c$.
         the root condition. The single contraction ends in a normal form.
 \end{itemize}
 
-\noindent\emph{Discharging the assumption.}
+\paragraph{Discharging the assumption.}
 Induct on valid prefixes. Each declaration has a typing over the preceding
-prefix, so the subject argument makes it WN. Regularity now covers the
-other side of each judgement. Only at this point do we have system WN
-and apply Theorem~\ref{th:main}. Conversely, SN implies WN by following
-successors until none remains. Contraposition gives the obstruction.
+prefix, so the subject argument makes it weakly normalizing. Regularity
+now covers the other side of each judgement. This proves weak
+normalization for the whole system. Now apply \cref{th:main}.
+
+Conversely, a strongly normalizing term has a longest ordinary
+$\beta$-reduction by the finite branching argument in \cref{lem:depth}.
+Its endpoint must be normal. Thus system-wide strong normalization
+implies weak normalization, which includes the tests. Contraposition
+gives the obstruction.
 \end{proof}
 
-\noindent Normalizing children can discard a divergent path. The induction in
-\file{Tests} needs only one terminating path. It uses OpenAI's typing
-metatheory. The implication to SN uses OpenAI's full theorem separately
-in \mainfile, which also proves \term{obstruction}.
+\begin{remark}
+The induction produces one terminating path. It need not preserve a
+divergent path through a child. The only ingredients from OpenAI used
+before establishing system-wide weak normalization are typing and
+reduction lemmas. The implication to strong normalization uses
+\cref{th:main} separately.
+\end{remark}
 
-\newpage
-\section{A common bound independent of the system}\label{sec:bound}
+\section{A bound independent of the specification}\label{sec:bound}
 
-Give a leaf depth zero. At an application, lambda or product, take one
-plus the larger child depth, counting annotations. A prefix of length $n$
-consists of any $n$ consecutive steps from the initial term. Its endpoint
-may admit another step.
+Give a leaf depth zero. At an application, abstraction or product take
+one plus the larger child depth, counting annotations. Write
+$\lvert m\rvert$ for this depth. A prefix of length $n$ consists of
+$n$ consecutive steps starting at the given term. Its endpoint need
+not be normal.
 
 \begin{lemma}\label{lem:depth}
 There is a function $C\colon\mathbb N\to\mathbb N$ such that every
-finite reduction prefix from any strongly normalizing raw term of
-depth at most $d$ has length at most $C(d)$. The same function works
-for every sort universe.
+finite reduction prefix from any strongly normalizing raw term $m$ with
+$\lvert m\rvert\leq d$ has length at most $C(d)$. The same function
+works for every sort universe.
 \end{lemma}
 
 \begin{proof}
-Ordinary $\beta$ reduction is finitely branching. If prefix lengths were
-unbounded, some immediate reduct would have unbounded lengths. Otherwise,
-a finite maximum plus one would suffice. Iteration gives an infinite path.
+A term has finitely many redex positions, so ordinary $\beta$-reduction
+is finitely branching. If prefix lengths were unbounded, some immediate
+reduct would have unbounded lengths. Otherwise a finite maximum plus
+one would suffice. Iterating this choice gives an infinite path.
 Conversely, an infinite path has unbounded prefix lengths.
 
-Under $k$ binders replace all free leaves and sorts by one inert leaf.
-In index notation the map $\sigma_k$ acts by
+To make the bound uniform, we retain the binding structure but replace
+all free variables and sorts by one inert leaf. Under $k$ binders put
 \[
-  \sigma_k(i)=\min(i,k),\qquad \sigma_k(s)=k\quad(s\text{ a sort}).
+  \sigma_k(\idx{i})=\idx{\min(i,k)},\qquad
+  \sigma_k(s)=\idx{k}\quad(s\in S).
 \]
-Here $i$ and $k$ on the right denote variable indices. Keep both children
-of each constructor, increasing $k$ only for binder bodies. The map
-commutes with shifting and substitution at the corresponding depths.
-A step maps to a step. Conversely the image cannot introduce a lambda
-in function position, so each step in the image lifts to a source step
-with the prescribed image. The two terms thus have exactly the same
-possible prefix lengths, including zero.
+Keep both children of each constructor, increasing $k$ only for binder
+bodies. For instance, under one binder both an external variable and
+a sort become $\idx{1}$, while the bound variable remains $\idx{0}$.
 
-For example, under one binder both an external variable and a sort
-become index $1$. The variable bound by that binder remains index $0$.
-This distinction is essential when a contraction substitutes for the
-bound variable and leaves either kind of free leaf alone.
+For $j\leq k$, structural induction gives
+\begin{align*}
+  \sigma_{k+1}(\operatorname{shift}_j m)
+    &=\operatorname{shift}_j(\sigma_k(m)),\\
+  \sigma_k(m[a/j])&=\sigma_{k+1}(m)[\sigma_k(a)/j].
+\end{align*}
+The distinction between bound and free leaves ensures that the
+substitution affects exactly the intended indices. In the binder case
+of the second identity, use the first identity on the argument.
 
-Only finitely many images of depth at most $d$ occur starting at $k=0$.
-There are $k+1$ leaf choices, three binary constructors, and the
-recursive depth bound decreases at both children. Take a common bound
-over the bounded members of this finite list, assigning zero to the others.
-This choice depends only on $d$.
+It follows that a step maps to a step. Conversely, every step of
+$\sigma_k(m)$ lifts to a step of $m$ with the prescribed image. Indeed,
+the map introduces no lambda in function position. The substitution
+identity handles a root contraction, and the child cases follow by
+induction. Thus $m$ and $\sigma_k(m)$ have exactly the same possible
+prefix lengths, including zero.
+
+There are only finitely many images $\sigma_0(m)$ with
+$\lvert m\rvert\leq d$. At depth $k$ in binders, a leaf has $k+1$
+possible indices. There are three binary constructors, and the remaining
+depth bound decreases for each child. In this finite list choose a bound
+for each member with bounded prefix lengths and assign zero to the
+others. A common upper bound for these choices depends only on $d$.
 \end{proof}
 
-The proofs in \file{Shape} and \file{Bounds} use only Lean's base library.
-The choice is classical. It gives no algorithm for deciding which images
-are bounded and no computable rate for typable terms.
+The choice is classical. This argument gives neither a procedure to
+recognize the bounded images nor a computable rate for typable terms.
 
-\section{Allowing new inputs before every contraction}\label{sec:inputs}
+\section{Changing inputs before each contraction}\label{sec:inputs}
 
-Before one full $\beta$ step, replace any set of free variable
-\emph{occurrences} simultaneously. Each may receive a different
-$\beta$-normal term whose root is not a lambda. The term may be arbitrarily
-large or ill-typed. Lift its free indices past all surrounding binders
-to avoid capture. Sorts stay fixed. Choices can change before every
-contraction. Replacement alone never counts as a step.
+\subsection{The reduction relation}
 
-\newpage
-Write $F_k(m,u)$ for a permitted filling inside $k$ binders. Define
-\[
-       m\istep v
-       \quad\Longleftrightarrow\quad
-       \exists u\,\bigl(F_0(m,u)\ \land\ u\step v\bigr).
-\]
-Typing and conversion stay unchanged. Only the initial expression must
-be legal for the system result. For instance, $D$ from
-Section~\ref{sec:example} has only the ordinary successor $x$.
-Under $\istep$ it can reach any variable in a single step. Indeed, for
-each variable $v$ we may choose
-\[
-    F_0(I\,x,I\,v) \qquad\text{and}\qquad I\,v\step v .
-\]
-Thus a legal starting term can have infinitely many successors. We cannot
-apply the finite branching argument of Lemma~\ref{lem:depth} directly to
-this relation.
+\begin{definition}[Filling]\label{def:fill}
+Write $F_k(m,u)$ if $u$ results from $m$ under $k$ binders by the
+following simultaneous replacements. Each free variable occurrence
+$\idx{i}$ with $i\geq k$ may be left alone or replaced by a
+$\beta$-normal term whose root is not a lambda. Lift the free indices of
+that term by $k$ to avoid capture. Keep sorts and bound occurrences
+fixed. Recurse on both children, increasing $k$ only for a binder body.
+\end{definition}
+
+Different occurrences of the same variable may receive different terms.
+Each term may be arbitrarily large or ill-typed. A step consists of a
+filling followed by exactly one contraction,
+\begin{equation}\label{eq:step}
+  m\istep v
+  \quad\Longleftrightarrow\quad
+  \exists u\,\bigl(F_0(m,u)\land u\step v\bigr).
+\end{equation}
+Choices may change before each contraction. A filling alone never counts
+as a step. Typing and conversion stay unchanged. Only the initial term
+must be legal for the system results below.
+
+\begin{example}[Infinite branching]\label{ex:branch}
+The term $D=I\,x$ of \cref{ex:annotation} has only the ordinary
+successor $x$. Under $\istep$ it can reach any variable $v$ in one step,
+since $F_0(I\,x,I\,v)$ and $I\,v\step v$. Thus even a legal starting
+term can have infinitely many successors. The finite branching argument
+in \cref{lem:depth} cannot be applied directly to $\istep$.
+\end{example}
+
+\subsection{Matching reductions}
 
 \begin{theorem}\label{th:inputs}
 For every raw term, $\step$ and $\istep$ have exactly the same sets of
-finite prefix lengths, the same WN property and the same SN property.
-Consequently the tests of Theorem~\ref{th:tests} suffice for strong
-normalization with changing inputs, bounded by $C(d)$ for initial depth
-$d$. System WN for $\istep$ also implies system SN for $\istep$.
+finite prefix lengths, the same weak normalization property and the
+same strong normalization property. If a system passes all tests of
+\cref{def:test}, every legal starting term of depth $d$ is strongly
+normalizing for $\istep$, with prefix lengths bounded by $C(d)$.
+System-wide weak normalization for $\istep$ also implies system-wide
+strong normalization for $\istep$.
 \end{theorem}
 
 \begin{proof}
-We follow \file{Inputs}. Under a binder use $k+1$ for the body.
-At a free occurrence $i\ge k$,
-a permitted term lifted by $k$ mentions none of the surrounding $k$
-variables. Filling is stable under inserting a binder and under
-contracting one. In particular,
-\[
-   F_{k+1}(b,b')\ \land\ F_k(a,a')
-      \quad\Longrightarrow\quad F_k\bigl(b[a/0],\,b'[a'/0]\bigr).
-\]
-Induct through the body, increasing the substitution index under every
-binder. Inserting a binder lifts the replacement by one more level.
-Removing a binder lowers it by one. Substitution cannot capture a variable
-in the replacement. The original index targeted by the substitution was
-bound and could not itself be filled. Duplication copies an allowed
-filling, and erasure discards it.
+The essential fact is compatibility with a root contraction,
+\begin{equation}\label{eq:plug}
+  F_{k+1}(b,b')\land F_k(a,a')
+  \quad\Longrightarrow\quad
+  F_k\bigl(b[a/0],b'[a'/0]\bigr).
+\end{equation}
+To see this, generalize the substitution index from $0$ to $j\leq k$
+and induct through the body. At an occurrence of the target index the
+premise on $a,a'$ applies, since this bound index could not itself have
+been filled. A replacement lifted through $k+1$ binders mentions none of
+their variables. Removing binder $j$ lowers it by one level without
+substituting into it. Under a further binder, raise the substitution
+index and lift both arguments by one, which preserves their filling
+relation by induction on the filling. This also accounts for duplication
+and erasure of the argument.
 
-Suppose $F_k(m,u)$. Each step from $u$ lifts to a step from $m$ with
-related results. No step can occur inside an inserted term, and no
-inserted term supplies the lambda of a new redex. At a root contraction
-use the substitution fact just proved. Conversely, each redex in $m$
-remains at its position in $u$. Contracting both gives related terms.
-Both arguments include annotation positions.
+Suppose $F_k(m,u)$. We have both implications
+\begin{align}
+ u\step v &\ \Longrightarrow\
+    \exists n\,\bigl(m\step n\land F_k(n,v)\bigr),\label{eq:pull}\\
+ m\step n &\ \Longrightarrow\
+    \exists v\,\bigl(u\step v\land F_k(n,v)\bigr).\label{eq:push}
+\end{align}
+For~\eqref{eq:pull}, no step can occur inside an inserted term and no
+inserted term can supply the lambda of a new redex. For~\eqref{eq:push},
+each redex in $m$ remains at its position in $u$. In either direction,
+use~\eqref{eq:plug} at the root and induction for a child, including a
+binder annotation.
 
-Consider $n+1$ changing-input steps. The first consists of a filling
-and one ordinary contraction. By induction the remaining $n$ steps give
-an ordinary prefix of length $n$ from that reduct. Prepend the contraction
-and lift this ordinary prefix back through the first filling. This avoids
-assuming that successive fillings compose. The reverse inclusion uses
-identity fillings.
+Consider $n+1$ changing-input steps. By~\eqref{eq:step} the first consists
+of a filling and one ordinary contraction. By induction the remaining
+$n$ steps give an ordinary prefix of length $n$ from that reduct.
+Prepend the contraction and lift the resulting ordinary prefix through
+the first filling by repeated use of~\eqref{eq:pull}. This does not
+require successive fillings to compose. Identity fillings give the
+reverse inclusion.
 
-The same lifting gives a path to a normal form because a step at the
-lifted endpoint would give a step at the original endpoint. An ordinary
-normal form admits no changing-input step. For SN, an infinite changing-input
-path would violate the ordinary finite length bound. The converse again uses
-identity fillings. Apply Theorems~\ref{th:main} and~\ref{th:tests} and
-Lemma~\ref{lem:depth}.
+The same lifting preserves a normal endpoint by~\eqref{eq:push}.
+Conversely, an ordinary normal form admits no changing-input step
+by~\eqref{eq:pull}. This proves the weak normalization equivalence.
+If the starting term is strongly normalizing for $\step$, an infinite
+changing-input path would violate the ordinary prefix bound of
+\cref{lem:depth}. Identity fillings give the converse. Applying
+\cref{th:main,th:tests,lem:depth} to the initial terms gives both
+system assertions.
 \end{proof}
 
-\newpage
-\subsection{Which lengths reach a normal form?}
+\subsection{Lengths to a normal form}
 
-For a relation $Q$ write $L_Q(m)$ for the set of all $n$ such that
+For a relation $Q$ let $L_Q(m)$ be the set of $n\in\mathbb N$ such that
 exactly $n$ steps from $m$ lead to a term with no $Q$-successor.
-This records more than the set of prefix lengths or the existence of
-one terminating path.
+The endpoint condition distinguishes these lengths from arbitrary
+prefix lengths.
 
 \begin{corollary}\label{cor:finishes}
-For every raw term $m$, the two sets of lengths to a normal form coincide,
+For every raw term $m$,
 \[
-                 L_{\Rightarrow}(m)=L_{\to_\beta}(m).
+  L_{\Rightarrow}(m)=L_{\to_\beta}(m).
 \]
 \end{corollary}
 
 \begin{proof}
-Given $F_k(m,u)$, lift an ordinary normalizing path from $u$ to $m$
-one step at a time. The paths have equal length. At length zero, a step
-from $m$ would push forward to a step from $u$, contradicting normality.
-For a positive length, pull back the first step and use induction with
+Suppose $F_k(m,u)$ and let an ordinary path of length $n$ from $u$
+end in a normal form. We construct a path of length $n$ from $m$ to
+a normal form. If $n=0$, a step from $m$ would give a step from $u$
+by~\eqref{eq:push}, contradicting normality.
+At positive length use~\eqref{eq:pull} on the first step and induct with
 the resulting filling.
 
-Induct next on the length of a changing-input path to normal form.
-At length zero there can be no ordinary step because identity fillings
-are allowed. Otherwise write the first step as $F_0(m,u)$ and $u\step v$.
-By induction, $v$ has an ordinary normalizing path of the remaining length.
-Prepend $u\step v$ and lift through $F_0(m,u)$ as above. This gives the
-required length from $m$. In the reverse direction take identity fillings
-throughout. An ordinary normal form still has no changing-input step.
+Now induct on the length of a changing-input path to normal form. At
+length zero there is no ordinary step because identity fillings are
+allowed. Otherwise write the first step as $F_0(m,u)$ and $u\step v$.
+By induction, $v$ has an ordinary normalizing path of the remaining
+length. Prepend $u\step v$ and lift through $F_0(m,u)$ as above.
+For the reverse inclusion take identity fillings throughout. An ordinary
+normal form still has no changing-input step.
 \end{proof}
 
-\noindent\textbf{A missing length.}
-In the example system extend the context by
-$g:U\to U\to U\to U$, with $U\to B$ abbreviating a nondependent product.
-The rule $(V,V,V)$ forms each product. With $D=I\,x$ as before, put
+\begin{example}[A missing length]\label{ex:length}
+Extend the context in \cref{ex:annotation} by
+$\typ g{U\to U\to U\to U}$. Here $U\to B$ abbreviates a nondependent
+product, and the rule $(V,V,V)$ forms each product. With $D=I\,x$ put
 \[
-                 N=(\lam u U {g\,u\,u\,u})\,D .
+  N=(\lam u U {g\,u\,u\,u})\,D .
 \]
 Under $\typ u U$ the body $g\,u\,u\,u$ has type $U$, so the abstraction
-has type $U\to U$. As $\typ D U$, we obtain $\typ N U$.
-Contracting the argument first takes two steps
-to a normal form. Contracting the outer redex first gives three independent
-copies of $D$.
+has type $U\to U$. As $\typ D U$, we obtain $\typ N U$. Two ordinary
+paths lead to the same normal form,
 \begin{align*}
  N &\step (\lam u U {g\,u\,u\,u})\,x \step g\,x\,x\,x,\\
  N &\step g\,D\,D\,D \step g\,x\,D\,D
       \step g\,x\,x\,D \step g\,x\,x\,x .
 \end{align*}
-These are the only two first choices for ordinary $\beta$ reduction.
-If the outer step comes first, each subsequent step removes one of the
-three copies of $D$. A normal form has none left. Every order therefore
-takes four steps in total. The set of finishing lengths is $\{2,4\}$. By Corollary~\ref{cor:finishes} the same
-lengths work with changing inputs.
+These are the only two first choices. If the argument contracts first,
+only the outer step remains. If the outer redex contracts first, each
+subsequent step removes one copy of $D$. A normal form has none left,
+so every order requires exactly three more steps. By
+\cref{cor:finishes},
+\[
+  L_{\Rightarrow}(N)=L_{\to_\beta}(N)=\{2,4\}.
+\]
+Both relations admit a prefix of length three, but neither can finish
+in three steps. Every prefix has length at most four.
+\end{example}
 
-\file{Worked} checks the typing, both paths and the exhaustive count.
-Its lemma \term{missing\_three} proves that both relations allow a prefix of
-length three, yet neither can finish in three steps. The general equality
-is \term{input\_finishes\_iff} in \file{Dynamics}.
+\subsection{Necessity of the two restrictions}
 
-\subsection{Why both restrictions matter}
+Both restrictions on replacements are essential, even for a typed
+starting term already in normal form.
 
-If replacements may be reducible, repeatedly replace $x$ by $I\,x$ and
-contract back to $x$. If normal lambdas are allowed, start with a typed
-normal application $f\,x$ and replace both variables by
-$\delta=\lam z U {z\,z}$. The result $\delta\,\delta$ contracts to itself.
-Replacements need no typing derivation. For the example's sort set
-$\mathbb N$, \file{Restrictions} checks both infinite paths and proves
-that restoring both restrictions recovers the rule of Theorem~\ref{th:inputs}.
+\begin{example}[Reducible inputs]\label{ex:reducible}
+Start with the normal term $x$ in the context $\typ x U$.
+If we drop only the normality requirement, we may fill $x$ with $I\,x$,
+whose root is an application. Contracting it returns $x$, so the same
+step can be repeated indefinitely.
+\end{example}
 
-\newpage
-\section{Attribution and limits}
+\begin{example}[Abstractions as inputs]\label{ex:lambda}
+Keep normality but allow a lambda at the root. In the context
+$\typ x U,\typ f{U\to U}$, the term $f\,x$ is normal and has type $U$.
+Replace both variables by the normal term $\delta=\lam z U{z\,z}$.
+The resulting $\delta\,\delta$ contracts to itself. The first changed
+step therefore reaches a loop, which continues with identity fillings.
+No typing derivation is required for the inserted terms.
+\end{example}
+
+\section{Related work and limits}\label{sec:related}
 
 The TLCA entry~\cite{tlca} credits Henk Barendregt, Herman Geuvers and
 Jan Willem Klop and lists Morten Heine S{\o}rensen as submitter.
-Earlier work treated restricted systems~\cite{sorensen,bhs,mull}.
-OpenAI~\cite{openai} supplied Theorem~\ref{th:main} and its Lean proof.
-The equivalence and refinements here build on it. We found no missing
-formal step in the general $\beta$ implication and no shorter independent
-proof of the candidate argument.
+Earlier results concern restricted systems~\cite{sorensen,bhs,mull}.
+OpenAI~\cite{openai} supplied \cref{th:main} and its Lean proof. Our
+comparison and refinements depend on that proof for the system-wide
+implication. We found no missing formal step in that implication and
+no shorter independent proof of the candidate argument.
 
-Accattoli and Guerrieri~\cite[Lemma 3 and Proposition 4]{ag} use a related
-idea for inert substitution in open call-by-value evaluation.
-Theorem~\ref{th:inputs} uses full annotated $\beta$, independent choices
-per occurrence and repeated changes. We make no claim to priority.
+Accattoli and Guerrieri~\cite[Lemma 3 and Proposition 4]{ag} use a
+related observation about inert substitution in open call-by-value
+evaluation. Here \cref{th:inputs} treats full annotated $\beta$-reduction
+and permits independent choices for each occurrence before every step.
+We make no claim to priority. The test family can be infinite, and our
+argument leaves open how to obtain an effective length bound for a
+suitable class of typed terms.
 
-Pradhan, Vick, Fang and Kwan~\cite{eta} address $\beta\eta$ conversion.
-Villatoro~\cite[Theorem 1.1]{k} studies Barthe's K extension.
-Neither development was imported or verified here. The comparison in
-Geuvers's Conjecture 8.1.3 is also separate.
+Pradhan, Vick, Fang and Kwan~\cite{eta} address $\beta\eta$-conversion.
+Villatoro~\cite[Theorem 1.1]{k} studies Barthe's $\mathsf K$ extension.
+Neither development was imported or verified here. The comparison
+between conversion systems in Geuvers's Conjecture~8.1.3~\cite{geuvers}
+is also separate.
 
-\subsection{Formal checks and authorship}
+\appendix
+\section{Formal verification and reproducibility}\label{app:formal}
 
-The \href{\repo/tree/\revision/formal}{Lean sources at \term{6bedc46}}
-use Lean 4.34.1. The project compares the challenge definitions and
-theorem header with OpenAI's solution. All 33 original modules are unchanged.
-The check compares the exact axiom sets for 65 theorems and replays their
-dependencies in a fresh Lean kernel. It uses no axioms beyond
-\term{propext}, \term{Quot.sound} and \term{Classical.choice}.
+\subsection{Correspondence with Lean}
 
-Lean checks all five numbered results, the worked examples and the
-counterexamples. The standalone check covers the raw results and examples.
-The system implications require the full build. The historical interpretation
-and the prose guide to OpenAI's proof are outside the formal claims.
-We did not run the Comparator CLI or a second kernel implementation.
-See the \href{\repo/blob/main/research/verification.md}{verification record}.
+The \href{\repo/tree/\revision/formal}{formalization at revision
+\texttt{6bedc46}} uses Lean 4.34.1. Both the explicit cutoff formulation
+and the formulation by simultaneous substitution use de Bruijn indices.
+The comparison starts from the independent statement
+\decl{Statement}{92}{Problem9}. It proves
+\decl{Transfer}{11}{problem\_iff} before importing OpenAI's solution.
+The following links point to declarations at this revision.
 
-Marcus Henglein used Codex for analysis, formalization, writing and internal
-reviews. There was no external peer review.
-
-\begingroup
+\begin{center}
 \small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical claim & Lean declarations \\
+\midrule
+\Cref{th:main} and historical formulation &
+  \mainthm{10}{problem9}, \mainthm{36}{geuvers\_beta} \\
+Legality and declaration types &
+  \mainthm{27}{legal\_step}, \mainthm{40}{both\_sides} \\
+\Cref{th:tests}, weak normalization &
+  \decl{Tests}{143}{tests\_iff\_weak}, \decl{Transfer}{61}{tests\_iff} \\
+Strong normalization and obstruction &
+  \mainthm{47}{tests\_iff\_strong}, \mainthm{54}{obstruction} \\
+\Cref{lem:depth} &
+  \decl{Bounds}{15}{shape\_runs}, \decl{Bounds}{157}{depth\_bound} \\
+\Cref{th:inputs}, step matching &
+  \decl{Inputs}{145}{Fill.pull}, \decl{Inputs}{177}{Fill.push} \\
+Lengths of prefixes &
+  \decl{Dynamics}{33}{input\_run\_iff} \\
+Normalization of raw terms &
+  \decl{Dynamics}{59}{input\_wn\_iff}, \decl{Dynamics}{80}{input\_sn\_iff} \\
+System consequences &
+  \mainthm{70}{input\_uniform}, \mainthm{75}{input\_bgk} \\
+\Cref{cor:finishes} &
+  \decl{Dynamics}{93}{Finishes}, \decl{Dynamics}{111}{input\_finishes\_iff} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the translation, see \decl{Bridge}{54}{enc\_shift},
+\decl{Bridge}{82}{enc\_plug}, \decl{Bridge}{115}{step\_iff} and
+\decl{Bridge}{168}{derives\_iff}. The treatment of names and the
+empty context is recorded in \decl{Notation}{65}{read\_render},
+\decl{Notation}{89}{admits\_iff} and \mainthm{17}{typable\_iff}.
+The check of names concerns the indexed reading of a spelling.
+It does not formalize a separate named typing calculus. For the depth
+argument, the identities for $\sigma_k$ are
+\decl{Shape}{22}{shape\_shift} and \decl{Shape}{34}{shape\_plug}.
+
+\subsection{Examples and counterexamples}
+
+The check \decl{Notation}{111}{named\_examples} reads $M$ and $N$ in
+their open contexts. The declarations \decl{Examples}{30}{open\_annotation}
+and \decl{Notation}{129}{annotation\_exact} check \cref{ex:annotation}.
+The example under one binder is \decl{Notation}{158}{shape\_example},
+and \decl{Dynamics}{132}{branches} gives \cref{ex:branch}.
+
+For \cref{ex:length}, \decl{Worked}{31}{typing} establishes the judgement.
+The proofs \decl{Worked}{80}{first\_steps} and \decl{Worked}{93}{paths}
+classify the first steps and exhibit the two paths. Counting the remaining
+copies in any order gives \decl{Worked}{157}{exact\_lengths}.
+The transfer to changing inputs is \decl{Worked}{172}{exact\_input\_lengths}.
+Finally, \decl{Worked}{193}{prefix\_bound} bounds every prefix by four,
+and \decl{Worked}{204}{missing\_three} distinguishes a three-step prefix
+from a complete reduction.
+
+The raw example in \cref{sec:intro} is \decl{Restrictions}{91}{raw\_weak\_not\_strong}.
+For \cref{ex:reducible,ex:lambda}, \decl{Restrictions}{57}{reducible\_input}
+and \decl{Restrictions}{69}{lambda\_input} give the infinite paths.
+On terms over the sort set $\mathbb N$, \decl{Restrictions}{48}{changed\_iff}
+proves that restoring both restrictions recovers~\eqref{eq:step}.
+
+\subsection{Replaying the proofs}
+
+The project compares the challenge definitions and theorem header with
+OpenAI's solution. All 33 original modules are unchanged. In particular,
+\href{\upstream/lean/OAI/Computability/TypeSystem/Normalization.lean\#L69}{\texttt{relational\_exclusion}}
+discharges the finite premise used by
+\href{\upstream/lean/OAI/Computability/TypeSystem/Normalization.lean\#L82}{\texttt{weak\_implies\_strong}}.
+
+From the repository root, run the following commands. The first installs
+the pinned Lean toolchain locally and may be omitted if it is available.
+\begin{verbatim}
+bash scripts/bootstrap.sh
+bash scripts/check.sh --online
+\end{verbatim}
+The check compares the exact axiom sets of 65 theorems. It replays
+these theorems and their dependencies, 11,431 declarations in all,
+in a fresh Lean kernel. The only axioms
+used are \texttt{propext}, \texttt{Quot.sound} and
+\texttt{Classical.choice}. The command \texttt{bash scripts/standalone.sh}
+checks the independent definitions, raw results and examples using only
+Lean's base library. The system implications require the full build.
+
+All five numbered results, the worked examples and the counterexamples
+have Lean proofs. The historical interpretation and the prose account of
+OpenAI's argument lie outside these checks. We did not run the Comparator
+CLI or a second kernel implementation. The
+\href{\repo/blob/main/research/verification.md}{verification record}
+details the comparison, the imports and the axiom audit.
+
+\paragraph{Authorship.}
+Marcus Henglein used Codex for analysis, formalization, writing and
+internal reviews. There was no external peer review.
+
 \begin{thebibliography}{9}
-\setlength{\itemsep}{0.35em}
-\setlength{\parskip}{0pt}
 \bibitem{tlca} M. H. S{\o}rensen, submitter.
 \href{https://tlca.di.unito.it/opltlca/opltlcasu16.html}{Problem 9}.
 \emph{Open Problems in Typed Lambda Calculi and Applications}.
 
-\bibitem{geuvers} H. Geuvers.
+\bibitem{openai} OpenAI.
+\href{\upstream/preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf}{\emph{Weak and strong normalization in pure type systems}}.
+25 September 2026. \href{\upstream/lean/docs/245.md}{Family 245},
+\href{\upstream/lean/OAI/Computability/TypeSystem/Normalization.lean}{Lean proof at \texttt{0a7d702}}.
+
+\bibitem{geuvers} J. H. Geuvers.
 \href{https://www.cs.ru.nl/~herman/PUBS/Proefschrift.pdf}{\emph{Logics and Type Systems}}.
 PhD thesis, Nijmegen, 1993. See pp.~75--77, 94 and 186.
 
@@ -573,19 +755,15 @@ University of Copenhagen, DIKU Report 97/27, 1997. Theorem 3.5.20.
 
 \bibitem{bhs} G. Barthe, J. Hatcliff and M. H. S{\o}rensen.
 \href{https://doi.org/10.1016/S0304-3975(01)00012-3}{Weak normalization implies strong normalization in a class of non-dependent pure type systems}.
-\emph{Theoretical Computer Science} 269 (2001), 317--361.
+\emph{Theoretical Computer Science} 269(1--2) (2001), 317--361.
 
 \bibitem{mull} N. Mull.
 \href{https://nmmull.github.io/pdfs/thunk.pdf}{\emph{Strong Normalization from Weak Normalization in Non-Dependent Pure Type Systems via Thunkification}}.
-Report, 2022.
-
-\bibitem{openai} OpenAI.
-\href{\upstream/preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf}{\emph{Weak and strong normalization in pure type systems}}.
-25 September 2026. \href{\upstream/lean/docs/245.md}{Family 245},
-\href{\upstream/lean/OAI/Computability/TypeSystem/Normalization.lean}{Lean proof at \term{0a7d702}}.
+Report, 13 October 2022.
 
 \bibitem{ag} B. Accattoli and G. Guerrieri.
-\href{https://www.irif.fr/~giuliog/implementinglong.pdf}{\emph{Abstract Machines for Open Call-by-Value}}.
+\href{https://doi.org/10.1016/j.scico.2019.03.002}{Abstract machines for open call-by-value}.
+\emph{Science of Computer Programming} 184 (2019), article 102275.
 
 \bibitem{eta} A. Pradhan, C. Vick, R. Fang and C. Kwan.
 \href{https://github.com/localmotiveproofs/PTS-beta-eta}{\emph{Weak and strong $\beta\eta$-normalization in pure type systems with $\beta\eta$-conversion}}.
@@ -595,5 +773,4 @@ Lean formalization.
 \href{https://hexagonmath.org/pdf/2612.00215v1}{\emph{Strong normalization for the K-extension of arbitrary pure type systems}}.
 Hexagon 2612.00215v1.
 \end{thebibliography}
-\endgroup
 \end{document}

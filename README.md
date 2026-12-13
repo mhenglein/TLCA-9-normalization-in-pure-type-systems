@@ -14,11 +14,12 @@ outputs for both axioms and product rules.
 
 [Paper (PDF)](paper/normalization.pdf) ·
 [Editable LaTeX](paper/normalization.tex) ·
+[Download LaTeX source (ZIP)](https://raw.githubusercontent.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/main/paper/normalization-source.zip) ·
 [Lean proof](formal/TLCA9.lean#L10) ·
 [Verification guide](STATE.md) ·
 [Run the checks](#check-the-proof)
 
-**What’s new.** Lean now checks all five numbered results, the worked
+**What’s checked.** Lean verifies all five main results, the worked
 examples and the counterexamples. The [two-path example](formal/TLCA9/Worked.lean#L157-L210)
 can reach normal form in exactly two or four steps. Three steps are
 possible, but never end in normal form.
@@ -69,16 +70,19 @@ inputs. The main implication requires the full check.
 
 ## Build the paper
 
-The LaTeX file includes the bibliography. From the repository root, use
-[Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0).
+[The source package](paper/normalization-source.zip) contains the editable
+LaTeX, its bibliography, the license and build instructions. From the
+repository root, use [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0).
 The first run may download TeX packages.
 
 ```sh
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode paper/normalization.tex
 ```
 
-This writes `paper/normalization.pdf`. The fixed date makes repeat builds
-with the same TeX bundle reproducible.
+This writes `paper/normalization.pdf`. Inside the extracted ZIP, use the
+same command with `normalization.tex` as the filename. To rebuild the
+PDF and ZIP together, run `python3 scripts/paper.py`. Add `--check` to
+verify both against a clean build without overwriting them.
 
 ## Credit and scope
 

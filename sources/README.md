@@ -23,7 +23,7 @@ the upstream bytes as plain text. Its working links appear below.
   [Barthe, Hatcliff and Sørensen, 2001](https://doi.org/10.1016/S0304-3975(01)00012-3)
   and [Mull's thunkification report](https://nmmull.github.io/pdfs/thunk.pdf).
 * A related observation about inert substitutions is in
-  [Accattoli and Guerrieri, *Abstract Machines for Open Call-by-Value*, Lemma 3 and Proposition 4](https://www.irif.fr/~giuliog/implementinglong.pdf).
+  [Accattoli and Guerrieri, *Abstract Machines for Open Call-by-Value*, Lemma 3 and Proposition 4](https://doi.org/10.1016/j.scico.2019.03.002).
   Different evaluation rules and different payload conditions matter here.
 
 ## Exact β proof

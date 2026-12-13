@@ -52,15 +52,17 @@ Both relations also admit an unfinished run of three steps.
 
 ## Publication checklist for every paper update
 
-Keep the independent verification of TLCA 9 and its extensions in scope.
+Follow the [publication standard](../AGENTS.md) for this paper and future
+companions. Keep the independent verification of TLCA 9 and its extensions in scope.
 Distinguish OpenAI's proof from the results proved here. Keep unresolved
 questions and unverified variants separate.
 
 1. Keep `paper/normalization.tex` as the only paper source. Publish its
-   compiled PDF alongside it. Keep the build command in the README.
+   compiled PDF and standalone source ZIP alongside it. Keep the build
+   command in the README.
    Update the Lean checks when changing a mathematical claim or example.
 2. Build the PDF from a clean source directory. Inspect every page, check
    the references and compare the claims with the Lean results.
-3. Publish the source and matching PDF together on the public default branch.
-   Verify both files and their direct README links on GitHub before closing
+3. Publish the source, matching PDF and ZIP on the public default branch.
+   Verify all three files and their README links on GitHub before closing
    the update.

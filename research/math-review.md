@@ -45,3 +45,13 @@ A follow-up review compared the displayed reductions with
 `x`, `g` and `u`, the two possible first steps and the count of pending
 copies. This covers all six orders of reducing the three copies. The proof
 of the exact lengths uses no normalization assumption on the system.
+
+## Journal manuscript
+
+An independent internal reader compared the revised manuscript with the
+[previous LaTeX](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/blob/d843fed160b7752b081d97e0b895b2ad6e3ecb42/paper/normalization.tex).
+The revision retains the five main results and the examples. The proof
+of Theorem 2 now identifies the finite branching argument used to obtain
+a normal endpoint. Corollary 5 describes the two starting terms explicitly.
+Example 5.3 starts from the normal variable `x` before filling it with
+`I x` and contracting back to `x`.
