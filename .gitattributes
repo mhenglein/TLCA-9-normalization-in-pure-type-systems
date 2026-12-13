@@ -1,0 +1,7 @@
+# Verify immutable upstream files by their original byte hashes.
+* text=auto eol=lf
+formal/OAI/** -text -whitespace linguist-vendored
+sources/openai/** -text -whitespace linguist-vendored
+# A final tab represents an empty set of axioms.
+results/axioms.tsv whitespace=-blank-at-eol
+results/verification.txt whitespace=-blank-at-eol

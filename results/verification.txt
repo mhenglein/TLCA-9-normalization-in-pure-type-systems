@@ -1,0 +1,119 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+OpenAI 0a7d702ba75db81ba09de7600adeefcd637588c1 41 pinned files verified online
+Exact challenge definitions and theorem header matched. The placeholder is outside Lean sources.
+Solution reaches all 33 original modules. No proof placeholders in built sources.
+All 9 dependency revisions and Lean toolchain match the upstream pins.
+plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
+LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+importGraph e928b72544873815af278d38681b31c0293588e3
+proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
+✔ [8965/8967] Built TLCA9.Dynamics (1.4s)
+✔ [8966/8967] Built TLCA9 (210s)
+Build completed successfully (8967 jobs).
+OAI.PureTypeSystem.weak_implies_strong	Classical.choice, Quot.sound, propext
+OAI.PureTypeSystem.relational_exclusion	Classical.choice, Quot.sound, propext
+OAI.PureTypeSystem.normalization_of_finite_exclusion	Classical.choice, Quot.sound, propext
+TLCA9.problem9	Classical.choice, Quot.sound, propext
+TLCA9.problem_iff	Classical.choice, Quot.sound, propext
+TLCA9.enc_shift	Classical.choice, Quot.sound, propext
+TLCA9.enc_plug	Classical.choice, Quot.sound, propext
+TLCA9.step_iff	Classical.choice, Quot.sound, propext
+TLCA9.conv_iff	Classical.choice, Quot.sound, propext
+TLCA9.derives_iff	Classical.choice, Quot.sound, propext
+TLCA9.valid_iff	Classical.choice, Quot.sound, propext
+TLCA9.occurs_iff	Classical.choice, Quot.sound, propext
+TLCA9.path_iff	Classical.choice, Quot.sound, propext
+TLCA9.weak_iff	Classical.choice, Quot.sound, propext
+TLCA9.strong_iff	Classical.choice, Quot.sound, propext
+TLCA9.typable_iff	Classical.choice, Quot.sound, propext
+TLCA9.legal_step	Classical.choice, Quot.sound, propext
+TLCA9.geuvers_beta	Classical.choice, Quot.sound, propext
+TLCA9.subjects_iff	Classical.choice, Quot.sound, propext
+TLCA9.both_sides	Classical.choice, Quot.sound, propext
+TLCA9.tests_iff_weak	Classical.choice, Quot.sound, propext
+TLCA9.tests_iff	Classical.choice, Quot.sound, propext
+TLCA9.tests_iff_strong	Classical.choice, Quot.sound, propext
+TLCA9.obstruction	Classical.choice, Quot.sound, propext
+TLCA9.bounded_iff_sn	Classical.choice, Quot.sound, propext
+TLCA9.shape_runs	Quot.sound, propext
+TLCA9.depth_bound	Classical.choice, Quot.sound, propext
+TLCA9.uniform	Classical.choice, Quot.sound, propext
+TLCA9.Fill.pull	Quot.sound, propext
+TLCA9.Fill.push	Quot.sound, propext
+TLCA9.input_run_iff	Quot.sound, propext
+TLCA9.input_wn_iff	Quot.sound, propext
+TLCA9.input_sn_iff	Classical.choice, Quot.sound, propext
+TLCA9.input_uniform	Classical.choice, Quot.sound, propext
+TLCA9.input_bgk	Classical.choice, Quot.sound, propext
+TLCA9.Examples.ax_one	
+TLCA9.Examples.ax_two	
+TLCA9.Examples.two_products	
+TLCA9.Examples.open_redex	
+TLCA9.Examples.open_annotation	
+TLCA9.Examples.annotation_wn	
+TLCA9.Examples.capture	
+TLCA9.Examples.branches	
+TLCA9.Examples.strict	
+TLCA9.Examples.normal_start	
+TLCA9.Examples.forbidden_payload	
+TLCA9: 46 roots, 11315 declarations, axioms [Classical.choice, Quot.sound, propext]
+checked OAI.PureTypeSystem.weak_implies_strong
+checked OAI.PureTypeSystem.relational_exclusion
+checked OAI.PureTypeSystem.normalization_of_finite_exclusion
+checked TLCA9.problem9
+checked TLCA9.problem_iff
+checked TLCA9.enc_shift
+checked TLCA9.enc_plug
+checked TLCA9.step_iff
+checked TLCA9.conv_iff
+checked TLCA9.derives_iff
+checked TLCA9.valid_iff
+checked TLCA9.occurs_iff
+checked TLCA9.path_iff
+checked TLCA9.weak_iff
+checked TLCA9.strong_iff
+checked TLCA9.typable_iff
+checked TLCA9.legal_step
+checked TLCA9.geuvers_beta
+checked TLCA9.subjects_iff
+checked TLCA9.both_sides
+checked TLCA9.tests_iff_weak
+checked TLCA9.tests_iff
+checked TLCA9.tests_iff_strong
+checked TLCA9.obstruction
+checked TLCA9.bounded_iff_sn
+checked TLCA9.shape_runs
+checked TLCA9.depth_bound
+checked TLCA9.uniform
+checked TLCA9.Fill.pull
+checked TLCA9.Fill.push
+checked TLCA9.input_run_iff
+checked TLCA9.input_wn_iff
+checked TLCA9.input_sn_iff
+checked TLCA9.input_uniform
+checked TLCA9.input_bgk
+checked TLCA9.Examples.ax_one
+checked TLCA9.Examples.ax_two
+checked TLCA9.Examples.two_products
+checked TLCA9.Examples.open_redex
+checked TLCA9.Examples.open_annotation
+checked TLCA9.Examples.annotation_wn
+checked TLCA9.Examples.capture
+checked TLCA9.Examples.branches
+checked TLCA9.Examples.strict
+checked TLCA9.Examples.normal_start
+checked TLCA9.Examples.forbidden_payload
+Fresh kernel replay passed.
+built TLCA9.Statement
+built TLCA9.Examples
+built TLCA9.Shape
+built TLCA9.Bounds
+built TLCA9.Inputs
+built TLCA9.Dynamics
+replaying TLCA9.Dynamics with --fresh
+Stock leanchecker fresh replay passed.

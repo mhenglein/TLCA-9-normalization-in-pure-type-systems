@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this repository and the exact commit for the verification and extensions. Cite OpenAI separately for the original normalization theorem."
+title: "TLCA 9 - Weak versus strong normalization in pure type systems"
+type: software
+authors:
+  - family-names: Henglein
+    given-names: Marcus
+repository-code: "https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems"
+license: MIT

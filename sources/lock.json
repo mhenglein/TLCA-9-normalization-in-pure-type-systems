@@ -1,0 +1,179 @@
+{
+  "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "openai": {
+    "formal/OAI/Computability/TypeSystem/Basic.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Basic.lean",
+      "sha256": "82095beadd3c8160488fa37c67914cc3a05bd1ddb6bc72ad35757525977604ef"
+    },
+    "formal/OAI/Computability/TypeSystem/Bounds.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Bounds.lean",
+      "sha256": "eb74c43a6f9ccd447b363babbdfdfe1965a3dc7c56390259a74cb27020483c22"
+    },
+    "formal/OAI/Computability/TypeSystem/Candidates.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Candidates.lean",
+      "sha256": "8bed37454189931b07c59da89f0b0b63706aebafd180f31cfb9cdebcce85deeb"
+    },
+    "formal/OAI/Computability/TypeSystem/Channels.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Channels.lean",
+      "sha256": "370f1c4931480eacd4a4b4648f0141713c838be1a9730cda08e5d197fbbb98da"
+    },
+    "formal/OAI/Computability/TypeSystem/Components.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Components.lean",
+      "sha256": "71ba8e9294b43fd3d78265dbdeff0fc41ad6adec5fc3b4592ccf8730604c5884"
+    },
+    "formal/OAI/Computability/TypeSystem/Congruence.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Congruence.lean",
+      "sha256": "d03cf51967682d1da5ba7f1080c29392b80223bfb074f427778a10746be6ba10"
+    },
+    "formal/OAI/Computability/TypeSystem/Contexts.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Contexts.lean",
+      "sha256": "bed1dd7b01605ab041d7d76e4398ed35d8b93f7234d7dac254c2aad8ab5ef2ad"
+    },
+    "formal/OAI/Computability/TypeSystem/Diagonal.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Diagonal.lean",
+      "sha256": "551159e2d114ab9f440ea47925ec86f72cb0feebf59a851e7b109a10d6a1c33d"
+    },
+    "formal/OAI/Computability/TypeSystem/Equivalence.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Equivalence.lean",
+      "sha256": "7d092c7f921113c817efa6bc444109dcc16c7ee5a782f76d5dec4f24136f235c"
+    },
+    "formal/OAI/Computability/TypeSystem/Evaluation.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Evaluation.lean",
+      "sha256": "d436e61191191b53b6eff960366d782909c20a2c6ae5db6cf49f558f997fa838"
+    },
+    "formal/OAI/Computability/TypeSystem/Interface.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Interface.lean",
+      "sha256": "51858a76fe41af88b18b977d168f309f5b9d91188d8f40c3799a1e085c61e6b4"
+    },
+    "formal/OAI/Computability/TypeSystem/Labelled.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Labelled.lean",
+      "sha256": "9ff3227024da07cdeb198f134349ea895f2de89a3bf8f0cc3493f4e2b6808fab"
+    },
+    "formal/OAI/Computability/TypeSystem/Logic.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Logic.lean",
+      "sha256": "4fc76e9259b96252f5e4718f487f6c85a88625b3c80c5e09fc2a6967b1cf81a5"
+    },
+    "formal/OAI/Computability/TypeSystem/Normalization.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Normalization.lean",
+      "sha256": "d8e6ad681ebe26ba16541a5eabb030ccf652301789cfbc92a9114b8360fda81b"
+    },
+    "formal/OAI/Computability/TypeSystem/ObservationCandidates.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/ObservationCandidates.lean",
+      "sha256": "8d35616acb719e0e149b59695a7cbe9a7d2b77a524906a09ed46c44247f3f8aa"
+    },
+    "formal/OAI/Computability/TypeSystem/ObservationReduction.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/ObservationReduction.lean",
+      "sha256": "8ec4029362c7355184ceea611ae09e0f281538e3e522d605cc44def185cd64cc"
+    },
+    "formal/OAI/Computability/TypeSystem/OneChild.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/OneChild.lean",
+      "sha256": "33ae533525ce6a6f79e6dbf7e153991fe81283834f17016a967abf4d13fc6921"
+    },
+    "formal/OAI/Computability/TypeSystem/Pairs.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Pairs.lean",
+      "sha256": "d7bf7c5f4181dc6531eab034f00c23af963c2752fd89f7a5fc2de92f19306e51"
+    },
+    "formal/OAI/Computability/TypeSystem/Plain.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Plain.lean",
+      "sha256": "ce2ed4f6b4d621b10ad29335494ebc21a7357c724d9fd32636399d8e96036063"
+    },
+    "formal/OAI/Computability/TypeSystem/Potential.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Potential.lean",
+      "sha256": "7b960afa0428a2ade10995beb0bcccb96c2b8b0d45756be1c34a2460e0cdd41f"
+    },
+    "formal/OAI/Computability/TypeSystem/Profiles.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Profiles.lean",
+      "sha256": "1aeb168a7ade0db7127aab6b999edfbab28e79f0a5193622dc14255779181c73"
+    },
+    "formal/OAI/Computability/TypeSystem/Reduction.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Reduction.lean",
+      "sha256": "cfc337f535a32adba55d8944a969f011fd17273c8c46962550d424870029f58a"
+    },
+    "formal/OAI/Computability/TypeSystem/Relational.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Relational.lean",
+      "sha256": "50d7082b6240d1c64ab3d2dafdf3302a44c834574b4bd1af2cd1be9492aa739d"
+    },
+    "formal/OAI/Computability/TypeSystem/Relations.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Relations.lean",
+      "sha256": "7a9957bb7e693a6a740ddc5cd974ae2650ec59c5103b06b29a3239e8c2f87125"
+    },
+    "formal/OAI/Computability/TypeSystem/Response.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Response.lean",
+      "sha256": "cb8d808da1c6aed7ec935a3b06f9fbebfa635694074a0b228dc4c07038cee651"
+    },
+    "formal/OAI/Computability/TypeSystem/Restriction.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Restriction.lean",
+      "sha256": "17841c4577ad8949e75c41b2ef6f5901657eb1f5fef532af3185963547208ba0"
+    },
+    "formal/OAI/Computability/TypeSystem/Signed.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Signed.lean",
+      "sha256": "8d42d04354ba4058d731d43f0eb0875ff0426195d70ec0d53e77b2ad1bc373be"
+    },
+    "formal/OAI/Computability/TypeSystem/Spaces.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Spaces.lean",
+      "sha256": "2d401ffeb64ddecfe0fcfa4bd7ba4a6e965f6e0b1490188ec585dea01a8da567"
+    },
+    "formal/OAI/Computability/TypeSystem/Specialization.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Specialization.lean",
+      "sha256": "e91388f1a39129b24e1835039cb5de0c1893ca47face137ac896fbca7fb11bd3"
+    },
+    "formal/OAI/Computability/TypeSystem/Substitution.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Substitution.lean",
+      "sha256": "f46e026cfd7a0c03566b6301a649e3488688f1f915853306660c0ebc81ffb2a7"
+    },
+    "formal/OAI/Computability/TypeSystem/Typing.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Typing.lean",
+      "sha256": "8c28a41cd428b1554cc9443cc58405a872b82895bf26ec5e53fbd66a70e37aae"
+    },
+    "formal/OAI/Computability/TypeSystem/Values.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Values.lean",
+      "sha256": "9a111a75f61c89f49f265ac4cdb6f51fd22dcb9dbbd333a41c9d226f2d09f1b5"
+    },
+    "formal/OAI/Computability/TypeSystem/Wrappers.lean": {
+      "path": "lean/OAI/Computability/TypeSystem/Wrappers.lean",
+      "sha256": "457298ba1b98bc2a90007cf1aff5391c0b9efbbb31fda849daad36d56c8e3cbc"
+    },
+    "formal/OAI/LICENSE": {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "formal/lean-toolchain": {
+      "path": "lean/lean-toolchain",
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+    },
+    "sources/openai/245.md": {
+      "path": "lean/docs/245.md",
+      "sha256": "d05302b4c350e522680f61473d849ae2eae567d20a73da624948f533fee813f6"
+    },
+    "sources/openai/TypeSystemNormalization.json": {
+      "path": "lean/ComparatorChallenges/TypeSystemNormalization.json",
+      "sha256": "a0c2f4178f0638fe1ccc16336c851e8e8310d6555a5d1aded59b2b839f69b0cc"
+    },
+    "sources/openai/TypeSystemNormalization.lean.txt": {
+      "path": "lean/ComparatorChallenges/TypeSystemNormalization.lean",
+      "sha256": "9e17d5b15e6437488e6337fff8556d9cba5c07108fb551b90d1423603e85ac5d"
+    },
+    "sources/openai/lake-manifest.json": {
+      "path": "lean/lake-manifest.json",
+      "sha256": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168"
+    },
+    "sources/openai/lakefile.lean.txt": {
+      "path": "lean/lakefile.lean",
+      "sha256": "ee45fe3b2f1ecf8fbdb0513b00fc6ed9195a612db9327cd76fc9b792de63190f"
+    },
+    "sources/openai/paper.pdf": {
+      "path": "preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf",
+      "sha256": "9db295a439634e3169700af595760553afafc9c5db979de9d2ac27a534af63ef"
+    }
+  },
+  "primary": {
+    "sources/Geuvers1993.pdf": {
+      "url": "https://www.cs.ru.nl/~herman/PUBS/Proefschrift.pdf",
+      "sha256": "6b6366d9edbf0b6b7156b07d56eae42e961f902c962fa5ed39b46d2caac26919"
+    },
+    "sources/problem9.html": {
+      "url": "https://tlca.di.unito.it/opltlca/opltlcasu16.html",
+      "sha256": "e5f80475b00e87f1c463e5905ca5c07247a7c19274b501085d6d218d53ba2d78"
+    }
+  }
+}

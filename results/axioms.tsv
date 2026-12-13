@@ -1,0 +1,46 @@
+OAI.PureTypeSystem.weak_implies_strong	Classical.choice, Quot.sound, propext
+OAI.PureTypeSystem.relational_exclusion	Classical.choice, Quot.sound, propext
+OAI.PureTypeSystem.normalization_of_finite_exclusion	Classical.choice, Quot.sound, propext
+TLCA9.problem9	Classical.choice, Quot.sound, propext
+TLCA9.problem_iff	Classical.choice, Quot.sound, propext
+TLCA9.enc_shift	Classical.choice, Quot.sound, propext
+TLCA9.enc_plug	Classical.choice, Quot.sound, propext
+TLCA9.step_iff	Classical.choice, Quot.sound, propext
+TLCA9.conv_iff	Classical.choice, Quot.sound, propext
+TLCA9.derives_iff	Classical.choice, Quot.sound, propext
+TLCA9.valid_iff	Classical.choice, Quot.sound, propext
+TLCA9.occurs_iff	Classical.choice, Quot.sound, propext
+TLCA9.path_iff	Classical.choice, Quot.sound, propext
+TLCA9.weak_iff	Classical.choice, Quot.sound, propext
+TLCA9.strong_iff	Classical.choice, Quot.sound, propext
+TLCA9.typable_iff	Classical.choice, Quot.sound, propext
+TLCA9.legal_step	Classical.choice, Quot.sound, propext
+TLCA9.geuvers_beta	Classical.choice, Quot.sound, propext
+TLCA9.subjects_iff	Classical.choice, Quot.sound, propext
+TLCA9.both_sides	Classical.choice, Quot.sound, propext
+TLCA9.tests_iff_weak	Classical.choice, Quot.sound, propext
+TLCA9.tests_iff	Classical.choice, Quot.sound, propext
+TLCA9.tests_iff_strong	Classical.choice, Quot.sound, propext
+TLCA9.obstruction	Classical.choice, Quot.sound, propext
+TLCA9.bounded_iff_sn	Classical.choice, Quot.sound, propext
+TLCA9.shape_runs	Quot.sound, propext
+TLCA9.depth_bound	Classical.choice, Quot.sound, propext
+TLCA9.uniform	Classical.choice, Quot.sound, propext
+TLCA9.Fill.pull	Quot.sound, propext
+TLCA9.Fill.push	Quot.sound, propext
+TLCA9.input_run_iff	Quot.sound, propext
+TLCA9.input_wn_iff	Quot.sound, propext
+TLCA9.input_sn_iff	Classical.choice, Quot.sound, propext
+TLCA9.input_uniform	Classical.choice, Quot.sound, propext
+TLCA9.input_bgk	Classical.choice, Quot.sound, propext
+TLCA9.Examples.ax_one	
+TLCA9.Examples.ax_two	
+TLCA9.Examples.two_products	
+TLCA9.Examples.open_redex	
+TLCA9.Examples.open_annotation	
+TLCA9.Examples.annotation_wn	
+TLCA9.Examples.capture	
+TLCA9.Examples.branches	
+TLCA9.Examples.strict	
+TLCA9.Examples.normal_start	
+TLCA9.Examples.forbidden_payload	

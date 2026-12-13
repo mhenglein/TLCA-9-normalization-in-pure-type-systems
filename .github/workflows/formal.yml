@@ -1,0 +1,28 @@
+name: Lean proof and fresh replay
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check source hashes
+        run: sha256sum --check results/checked-files.sha256
+      - name: Install Lean 4.34.1
+        run: bash scripts/bootstrap.sh
+      - name: Build the proof, compare axioms and replay in a fresh kernel
+        run: bash scripts/check.sh --online

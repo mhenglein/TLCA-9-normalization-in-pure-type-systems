@@ -1,0 +1,14 @@
+.work/
+formal/.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+__pycache__/
+.DS_Store
+
+# Reference copies for local reading. Their source URLs and digests are public.
+/sources/Geuvers1993.pdf
+/sources/problem9.html
+/sources/openai/paper.pdf
