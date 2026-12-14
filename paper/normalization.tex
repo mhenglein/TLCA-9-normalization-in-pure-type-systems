@@ -37,13 +37,15 @@
 \newcommand{\idx}[1]{\mathsf{v}_{#1}}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems}
 \newcommand{\revision}{6bedc467daf81893ee9796f2da7668f8f8cdc20b}
+\newcommand{\proofrevision}{82665b6bb6b0cbaf5c42388dda78414355819db0}
+\newcommand{\updated}[3]{\href{\repo/blob/\proofrevision/formal/TLCA9/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\upstream}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
 \newcommand{\decl}[3]{\href{\repo/blob/\revision/formal/TLCA9/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\mainthm}[2]{\href{\repo/blob/\revision/formal/TLCA9.lean\#L#1}{\texttt{#2}}}
 
 \title{One-redex tests and changing inputs\\in pure type systems}
 \author{Marcus Henglein}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -57,8 +59,10 @@ normal abstractions in contexts of normal declarations. We also study a
 reduction in which each free occurrence may receive a different normal
 term with a non-lambda root before each contraction. This can give a
 term infinitely many successors, yet it preserves exactly the possible
-lengths of reduction prefixes and of reductions to normal form. In systems
-that pass the tests, a single classical bound on these lengths depends
+lengths of reduction prefixes and of reductions to normal form. A typed
+family has arbitrarily many consecutive lengths at which reduction can
+continue but cannot finish. In systems that pass the tests, a single
+classical bound on these lengths depends
 only on the initial depth, including annotations.
 \end{abstract}
 
@@ -505,17 +509,20 @@ each redex in $m$ remains at its position in $u$. In either direction,
 use~\eqref{eq:plug} at the root and induction for a child, including a
 binder annotation.
 
-Consider $n+1$ changing-input steps. By~\eqref{eq:step} the first consists
-of a filling and one ordinary contraction. By induction the remaining
-$n$ steps give an ordinary prefix of length $n$ from that reduct.
-Prepend the contraction and lift the resulting ordinary prefix through
-the first filling by repeated use of~\eqref{eq:pull}. This does not
-require successive fillings to compose. Identity fillings give the
-reverse inclusion.
+Given $F_k(m,u)$, pull an ordinary path from $u$ back to $m$ one
+step at a time by~\eqref{eq:pull}. The lifted path has the same length
+and its endpoint is related to the old endpoint by $F_k$. If the old
+endpoint was normal, so is the new one by~\eqref{eq:push}.
 
-The same lifting preserves a normal endpoint by~\eqref{eq:push}.
-Conversely, an ordinary normal form admits no changing-input step
-by~\eqref{eq:pull}. This proves the weak normalization equivalence.
+Now convert a finite $\istep$-path into an ordinary path by induction.
+Keep the empty path. Otherwise convert the tail first, prepend the
+ordinary contraction of the first step, then pull this whole path back
+through the first filling. This preserves length and the normality of a
+final term without composing fillings. Conversely, take identity fillings
+throughout. The two relations have the same normal forms by
+\eqref{eq:pull} and identity fillings. This proves the prefix and weak
+normalization assertions.
+
 If the starting term is strongly normalizing for $\step$, an infinite
 changing-input path would violate the ordinary prefix bound of
 \cref{lem:depth}. Identity fillings give the converse. Applying
@@ -538,47 +545,46 @@ For every raw term $m$,
 \end{corollary}
 
 \begin{proof}
-Suppose $F_k(m,u)$ and let an ordinary path of length $n$ from $u$
-end in a normal form. We construct a path of length $n$ from $m$ to
-a normal form. If $n=0$, a step from $m$ would give a step from $u$
-by~\eqref{eq:push}, contradicting normality.
-At positive length use~\eqref{eq:pull} on the first step and induct with
-the resulting filling.
-
-Now induct on the length of a changing-input path to normal form. At
-length zero there is no ordinary step because identity fillings are
-allowed. Otherwise write the first step as $F_0(m,u)$ and $u\step v$.
-By induction, $v$ has an ordinary normalizing path of the remaining
-length. Prepend $u\step v$ and lift through $F_0(m,u)$ as above.
-For the reverse inclusion take identity fillings throughout. An ordinary
-normal form still has no changing-input step.
+Apply the two path constructions in the proof of \cref{th:inputs}
+to paths ending in normal forms. Each construction preserves both the
+number of steps and normality of the endpoint, even at length zero.
 \end{proof}
 
-\begin{example}[A missing length]\label{ex:length}
-Extend the context in \cref{ex:annotation} by
-$\typ g{U\to U\to U\to U}$. Here $U\to B$ abbreviates a nondependent
-product, and the rule $(V,V,V)$ forms each product. With $D=I\,x$ put
+\begin{example}[Arbitrarily many missing lengths]\label{ex:length}
+Let $A_0=U$ and $A_{k+1}=U\to A_k$, where $U\to B$ abbreviates a
+nondependent product. From $\typ U V$ and $(V,V,V)$ we get $\typ{A_k}V$
+by induction.
+Extend the context $\typ x U$ of \cref{ex:annotation} by $\typ g{A_k}$.
+Write $B_k(a)$ for $g$ applied to $k$ copies of $a$, and put
 \[
-  N=(\lam u U {g\,u\,u\,u})\,D .
+  N_k=(\lam u U {B_k(u)})\,D,\qquad D=(\lam z U z)\,x .
 \]
-Under $\typ u U$ the body $g\,u\,u\,u$ has type $U$, so the abstraction
-has type $U\to U$. As $\typ D U$, we obtain $\typ N U$. Two ordinary
-paths lead to the same normal form,
+Each argument of type $U$ removes one arrow from the type of $g$.
+Thus $B_k(u)$ has type $U$ under $\typ u U$. The abstraction has type
+$U\to U$, and both $N_k$ and $B_k(x)$ have type $U$.
+
+There are exactly two ordinary first steps. Contracting $D$ first
+leaves just the outer redex, which yields $B_k(x)$. Contracting the
+outer redex first gives $B_k(D)$. Its head is a variable, the annotations
+are normal and the only redexes are the remaining copies of $D$.
+Each step removes one copy, and a step is possible whenever a copy
+remains. Every order therefore takes exactly $k$ further steps.
+By \cref{cor:finishes},
+\[
+  L_{\Rightarrow}(N_k)=L_{\to_\beta}(N_k)=\{2,k+1\}.
+\]
+Put $k=d+2$ for any $d\in\mathbb N$. The $d$ lengths strictly between
+$2$ and $d+3$ are missing. Yet the prefix lengths in both relations
+are exactly $0$ through $d+3$ by \cref{th:inputs}.
+
+For instance, take $k=3$ and write $N=N_3=(\lam u U {g\,u\,u\,u})\,D$.
+The two choices give the following ordinary paths to the same normal form.
 \begin{align*}
  N &\step (\lam u U {g\,u\,u\,u})\,x \step g\,x\,x\,x,\\
  N &\step g\,D\,D\,D \step g\,x\,D\,D
       \step g\,x\,x\,D \step g\,x\,x\,x .
 \end{align*}
-These are the only two first choices. If the argument contracts first,
-only the outer step remains. If the outer redex contracts first, each
-subsequent step removes one copy of $D$. A normal form has none left,
-so every order requires exactly three more steps. By
-\cref{cor:finishes},
-\[
-  L_{\Rightarrow}(N)=L_{\to_\beta}(N)=\{2,4\}.
-\]
-Both relations admit a prefix of length three, but neither can finish
-in three steps. Every prefix has length at most four.
+Both relations can take three steps, but can finish only in two or four.
 \end{example}
 
 \subsection{Necessity of the two restrictions}
@@ -612,6 +618,11 @@ comparison and refinements depend on that proof for the system-wide
 implication. We found no missing formal step in that implication and
 no shorter independent proof of the candidate argument.
 
+The duplication in \cref{ex:length} is classical. S{\o}rensen
+\cite[Remark 1.7.48 and Section 1.8]{sorensen} gives a two-copy example
+and discusses shortest and longest developments. Here the count of
+remaining copies determines every possible finishing length.
+
 Accattoli and Guerrieri~\cite[Lemma 3 and Proposition 4]{ag} use a
 related observation about inert substitution in open call-by-value
 evaluation. Here \cref{th:inputs} treats full annotated $\beta$-reduction
@@ -631,13 +642,14 @@ is also separate.
 
 \subsection{Correspondence with Lean}
 
-The \href{\repo/tree/\revision/formal}{formalization at revision
-\texttt{6bedc46}} uses Lean 4.34.1. Both the explicit cutoff formulation
+The \href{\repo/tree/\proofrevision/formal}{formalization at revision
+\texttt{82665b6}} uses Lean 4.34.1. Both the explicit cutoff formulation
 and the formulation by simultaneous substitution use de Bruijn indices.
 The comparison starts from the independent statement
 \decl{Statement}{92}{Problem9}. It proves
 \decl{Transfer}{11}{problem\_iff} before importing OpenAI's solution.
-The following links point to declarations at this revision.
+Links to unchanged files retain the earlier pin
+\href{\repo/tree/\revision/formal}{\texttt{6bedc46}}.
 
 \begin{center}
 \small
@@ -656,15 +668,15 @@ Strong normalization and obstruction &
 \Cref{lem:depth} &
   \decl{Bounds}{15}{shape\_runs}, \decl{Bounds}{157}{depth\_bound} \\
 \Cref{th:inputs}, step matching &
-  \decl{Inputs}{145}{Fill.pull}, \decl{Inputs}{177}{Fill.push} \\
+  \updated{Inputs}{155}{Fill.pull}, \updated{Inputs}{187}{Fill.push} \\
 Lengths of prefixes &
-  \decl{Dynamics}{33}{input\_run\_iff} \\
+  \updated{Dynamics}{28}{input\_run\_iff} \\
 Normalization of raw terms &
-  \decl{Dynamics}{59}{input\_wn\_iff}, \decl{Dynamics}{80}{input\_sn\_iff} \\
+  \updated{Dynamics}{54}{input\_wn\_iff}, \updated{Dynamics}{68}{input\_sn\_iff} \\
 System consequences &
   \mainthm{70}{input\_uniform}, \mainthm{75}{input\_bgk} \\
 \Cref{cor:finishes} &
-  \decl{Dynamics}{93}{Finishes}, \decl{Dynamics}{111}{input\_finishes\_iff} \\
+  \updated{Inputs}{229}{Finishes}, \updated{Inputs}{248}{input\_finishes\_iff} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -685,16 +697,22 @@ The check \decl{Notation}{111}{named\_examples} reads $M$ and $N$ in
 their open contexts. The declarations \decl{Examples}{30}{open\_annotation}
 and \decl{Notation}{129}{annotation\_exact} check \cref{ex:annotation}.
 The example under one binder is \decl{Notation}{158}{shape\_example},
-and \decl{Dynamics}{132}{branches} gives \cref{ex:branch}.
+and \updated{Dynamics}{84}{branches} gives \cref{ex:branch}.
 
-For \cref{ex:length}, \decl{Worked}{31}{typing} establishes the judgement.
-The proofs \decl{Worked}{80}{first\_steps} and \decl{Worked}{93}{paths}
-classify the first steps and exhibit the two paths. Counting the remaining
-copies in any order gives \decl{Worked}{157}{exact\_lengths}.
-The transfer to changing inputs is \decl{Worked}{172}{exact\_input\_lengths}.
-Finally, \decl{Worked}{193}{prefix\_bound} bounds every prefix by four,
-and \decl{Worked}{204}{missing\_three} distinguishes a three-step prefix
-from a complete reduction.
+For \cref{ex:length}, the namespace \texttt{MissingLength.Family}
+provides a typed term for every gap size in the theorem
+\updated{Worked}{257}{arbitrary\_gaps}. The proofs of \updated{Worked}{70}{typing}
+and \updated{Worked}{182}{first\_steps} check its judgement and the
+ordinary first choices. The finishing lengths are classified by
+\updated{Worked}{201}{exact\_lengths} and
+\updated{Worked}{216}{exact\_input\_lengths}. For positive arities,
+\updated{Worked}{229}{prefix\_iff} and
+\updated{Worked}{243}{input\_prefix\_iff} give all prefix lengths.
+The theorem \updated{Worked}{247}{gap} treats each intervening length.
+
+In the enclosing namespace, \updated{Worked}{288}{paths} checks the
+two displayed reductions at $k=3$ and
+\updated{Worked}{308}{missing\_three} checks the unfinished prefix.
 
 The raw example in \cref{sec:intro} is \decl{Restrictions}{91}{raw\_weak\_not\_strong}.
 For \cref{ex:reducible,ex:lambda}, \decl{Restrictions}{57}{reducible\_input}
@@ -710,26 +728,26 @@ OpenAI's solution. All 33 original modules are unchanged. In particular,
 discharges the finite premise used by
 \href{\upstream/lean/OAI/Computability/TypeSystem/Normalization.lean\#L82}{\texttt{weak\_implies\_strong}}.
 
-From the repository root, run the following commands. The first installs
-the pinned Lean toolchain locally and may be omitted if it is available.
+Run from the repository root. Skip the installer if Lean 4.34.1 is on
+your path. The second command isolates \cref{cor:finishes}. The last runs all checks.
 \begin{verbatim}
 bash scripts/bootstrap.sh
+bash scripts/standalone.sh --finishes
 bash scripts/check.sh --online
 \end{verbatim}
-The check compares the exact axiom sets of 65 theorems. It replays
-these theorems and their dependencies, 11,431 declarations in all,
-in a fresh Lean kernel. The only axioms
-used are \texttt{propext}, \texttt{Quot.sound} and
-\texttt{Classical.choice}. The command \texttt{bash scripts/standalone.sh}
-checks the independent definitions, raw results and examples using only
-Lean's base library. The system implications require the full build.
+The focused check builds only \texttt{Statement} and \texttt{Inputs}
+and replays 350 declarations without axioms. Omit \texttt{--finishes}
+to include the other raw results and examples. The eight family theorems
+also use no axioms. System implications require the full build.
 
-All five numbered results, the worked examples and the counterexamples
-have Lean proofs. The historical interpretation and the prose account of
-OpenAI's argument lie outside these checks. We did not run the Comparator
-CLI or a second kernel implementation. The
-\href{\repo/blob/main/research/verification.md}{verification record}
-details the comparison, the imports and the axiom audit.
+The full check compares the exact axiom sets of 74 theorems and replays
+their dependencies in a fresh Lean kernel. The only axioms used are
+\texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+This covers all five numbered results, examples and counterexamples.
+Historical interpretation and the prose account of OpenAI's argument
+lie outside the checks. We ran neither the Comparator CLI nor a second
+kernel implementation. See the
+\href{\repo/blob/main/research/verification.md}{verification record}.
 
 \paragraph{Authorship.}
 Marcus Henglein used Codex for analysis, formalization, writing and
@@ -751,7 +769,7 @@ PhD thesis, Nijmegen, 1993. See pp.~75--77, 94 and 186.
 
 \bibitem{sorensen} M. H. B. S{\o}rensen.
 \href{https://di.ku.dk/forskning/Publikationer/tekniske_rapporter/tekniske-rapporter-1997/97-27.pdf}{\emph{Normalization in $\lambda$-Calculus and Type Theory}}.
-University of Copenhagen, DIKU Report 97/27, 1997. Theorem 3.5.20.
+University of Copenhagen, DIKU Report 97/27, 1997. See also Theorem 3.5.20.
 
 \bibitem{bhs} G. Barthe, J. Hatcliff and M. H. S{\o}rensen.
 \href{https://doi.org/10.1016/S0304-3975(01)00012-3}{Weak normalization implies strong normalization in a class of non-dependent pure type systems}.

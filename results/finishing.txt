@@ -1,0 +1,30 @@
+14 December 2026, official Lean 4.34.1 on Apple silicon macOS, LEAN_NUM_THREADS=1.
+The counts below include the named roots and all reachable declarations.
+
+Base e5ab0801aa6352ce37ae48ee7c0a86054cc9b1fc
+Local modules built from scratch: Statement Examples Shape Bounds Inputs Dynamics
+lean --run ../scripts/Replay.lean TLCA9.Dynamics TLCA9.input_finishes_iff
+TLCA9.Dynamics: 1 roots, 1565 declarations, axioms [Quot.sound, propext]
+checked TLCA9.input_finishes_iff
+Fresh kernel replay passed.
+
+Revision 82665b6bb6b0cbaf5c42388dda78414355819db0
+bash scripts/standalone.sh --finishes
+built TLCA9.Statement
+built TLCA9.Inputs
+TLCA9.Inputs: 1 roots, 350 declarations, axioms []
+checked TLCA9.input_finishes_iff
+Fresh kernel replay passed.
+
+Same revision, after the full build, from formal with Lake's LEAN_PATH
+lean --run ../scripts/Replay.lean TLCA9.Worked $(grep '^TLCA9.Examples.MissingLength.Family\.' ../scripts/roots.txt)
+TLCA9.Worked: 8 roots, 448 declarations, axioms []
+checked TLCA9.Examples.MissingLength.Family.typing
+checked TLCA9.Examples.MissingLength.Family.first_steps
+checked TLCA9.Examples.MissingLength.Family.exact_lengths
+checked TLCA9.Examples.MissingLength.Family.exact_input_lengths
+checked TLCA9.Examples.MissingLength.Family.prefix_iff
+checked TLCA9.Examples.MissingLength.Family.input_prefix_iff
+checked TLCA9.Examples.MissingLength.Family.gap
+checked TLCA9.Examples.MissingLength.Family.arbitrary_gaps
+Fresh kernel replay passed.

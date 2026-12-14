@@ -43,12 +43,35 @@ the upstream proof.
 
 Distinguish a prefix from a completed reduction. The extra endpoint
 condition matters even for typed terms. Corollary 5 and
-[`input_finishes_iff`](../formal/TLCA9/Dynamics.lean#L111) prove that
+[`input_finishes_iff`](../formal/TLCA9/Inputs.lean#L248) prove that
 changing inputs preserves exactly which lengths can end in normal form.
 This uses C5's two simulations and no system normalization premise.
 [Worked.lean](../formal/TLCA9/Worked.lean) checks the typing and proves
 that the only finishing lengths in the example are two and four.
 Both relations also admit an unfinished run of three steps.
+
+## C8. Arbitrarily many missing lengths, 14 December 2026
+
+[Issue 1](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/issues/1) continues the three-copy example of C7.
+We found the fixed example on main at `e5ab080`. The counting argument
+already allowed an arbitrary number of pending copies. The revised
+[proof](../formal/TLCA9/Worked.lean#L257-L265) makes the arity, context
+and typing derivation vary together. For every natural number d, a single
+typed term has finishing lengths {2, d + 3} and prefix lengths 0 through
+d + 3 in both relations. This resolves the gap question here.
+
+Duplication is a classical source of unequal lengths.
+[Sørensen, Remark 1.7.48 and §1.8](https://di.ku.dk/forskning/Publikationer/tekniske_rapporter/tekniske-rapporter-1997/97-27.pdf#page=72)
+gives a two-copy example and discusses extremal lengths of developments.
+The present proof counts every order in the annotated calculus and
+transfers the exact set of lengths to changing inputs. This comparison
+is not an exhaustive priority search.
+
+**Open here.** Subtract the least finishing length from every finishing
+length of a strongly normalizing typed term. Can every finite set of
+natural numbers containing zero arise this way in the same system?
+C8 realizes every two-element set of this form. C7 reduces the question
+to ordinary β.
 
 ## Publication checklist for every paper update
 

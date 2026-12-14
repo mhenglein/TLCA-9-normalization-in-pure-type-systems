@@ -1,0 +1,37 @@
+14 December 2026. Tectonic 0.17.0, SOURCE_DATE_EPOCH=1797120000.
+Proof revision 82665b6bb6b0cbaf5c42388dda78414355819db0.
+
+python3 scripts/paper.py
+note: Running TeX ...
+note: Rerunning TeX because "normalization.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `normalization.pdf` (107.1376953125 KiB)
+note: Writing `normalization.log` (20.125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+Wrote normalization.pdf
+Wrote normalization-source.zip
+
+python3 scripts/paper.py --check
+note: Running TeX ...
+note: Rerunning TeX because "normalization.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `normalization.log` (20.125 KiB)
+note: Writing `normalization.pdf` (107.1376953125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+Verified normalization.pdf
+Verified normalization-source.zip
+
+Separate fresh ZIP extraction
+The source and license matched their originals. Running the command in BUILD.txt
+produced the identical PDF, compared byte for byte with cmp.
+
+b3583837792721c180f7182c43ef25b749d9d2d1b19c56010a388e2b70051639  paper/normalization-source.zip
+4d3a0fb3010a5857dfd7473a7ef0a3c30d291b8ef6edea6d3e4990bedd3d3849  paper/normalization.pdf
+691b1da09fe8a86948ce7feee2062ecb4fb4cc5bdf77541cc72d3d0aa923ea7e  paper/normalization.tex
+
+Rendered all 10 A4 pages at 96 dpi and inspected page transitions and equations.
+Checked 17 embedded fonts and 60 internal links. The PDF contains 65 distinct
+HTTPS targets. Matched 31 local declaration links at 6bedc46 and 18 at 82665b6
+to their names, paths and lines using git show. Matched both upstream theorem
+links to the files verified against OpenAI's pin. These are source checks.
+Links to 82665b6 require publication of the proof commit to resolve on GitHub.

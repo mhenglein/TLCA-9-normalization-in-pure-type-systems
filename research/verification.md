@@ -1,5 +1,29 @@
 # Verification record
 
+## Reproduce the checks
+
+Use Bash and [Lean 4.34.1](https://github.com/leanprover/lean4/releases/tag/v4.34.1).
+For a local installation on Apple silicon macOS or x86-64 Linux, run
+`bash scripts/bootstrap.sh` with curl, shasum and a tar that reads Zstandard.
+The complete build also needs Git, curl and Python 3.9 or later.
+
+From the repository root, choose the scope you need.
+
+| Command | Coverage |
+|---|---|
+| `bash scripts/standalone.sh --finishes` | Build Statement and Inputs in a fresh directory and replay just the exact-length theorem and its dependencies. |
+| `bash scripts/standalone.sh` | Also build all nine base-library modules and replay the resulting environment with Lean's stock checker. |
+| `bash scripts/check.sh --online` | Check pins, build the integrated project, compare 74 axiom reports, replay their proof dependencies, then run the standalone checks. |
+
+The first full run downloads the pinned dependencies and Mathlib cache.
+Omit `--online` to skip the 41 upstream downloads for source comparison.
+Use `shasum -a 256 --check results/checked-files.sha256` to check the local
+proof and verification sources. The [macOS run](../results/verification.txt)
+on 14 December 2026 completed all checks at
+`82665b6bb6b0cbaf5c42388dda78414355819db0`. It replayed 11,464 declarations.
+The [upstream build](../results/upstream-build.txt) compiled all 33 original
+modules before the integrated check. This revision has no Linux CI result here.
+
 ## Which theorem is being checked?
 
 OpenAI's [scope note](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/245.md)
@@ -61,23 +85,81 @@ systems use indices. There is no separate system of named typing rules.
 
 ## Exact lengths to a normal form
 
-[`Finishes R m n`](../formal/TLCA9/Dynamics.lean#L92-L95) counts exactly
-`n` steps from `m` to a term with no `R`-successor. A prefix may still have
-a successor. [`input_finishes_iff`](../formal/TLCA9/Dynamics.lean#L111)
-proves equality of these finishing lengths for both relations without a
-typing hypothesis. It uses `propext` and `Quot.sound`.
+[`Finishes R m n`](../formal/TLCA9/Inputs.lean#L229-L231) counts exactly
+`n` steps to a term with no `R`-successor. The [transfer proof](../formal/TLCA9/Inputs.lean#L233-L252)
+pulls the converted path back through the first filling. The step simulation
+in the other direction rules out a step at a pulled-back normal endpoint.
+For the converse, use identity fillings. The same normality equivalence
+handles the empty path. There is no typing, finite branching or system
+normalization hypothesis.
 
-[Worked.lean](../formal/TLCA9/Worked.lean) checks the example in Section 5.
+[Focused comparisons](../results/finishing.txt) use Lean 4.34.1 and the
+same [kernel replay program](../scripts/Replay.lean) on the single root
+`TLCA9.input_finishes_iff`. The module count includes the defining module.
+The declaration count includes only constants reached from the root.
 
-| Lean result | What it proves |
+| Revision | Local modules needed to compile it | Declarations replayed | Axioms |
+|---|---|---:|---|
+| [e5ab080](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/blob/e5ab0801aa6352ce37ae48ee7c0a86054cc9b1fc/formal/TLCA9/Dynamics.lean#L111) | Statement, Examples, Shape, Bounds, Inputs, Dynamics | 1,565 | `Quot.sound`, `propext` |
+| [82665b6](../formal/TLCA9/Inputs.lean#L248) | Statement, Inputs | 350 | None |
+
+The main declaration shrank from 16 lines to five by sharing the normality
+lemma with the weak normalization proof. Moving it into Inputs removes the
+extra imports. The reduction in reachable declarations
+comes from direct inequalities on indices and rewriting the lifting
+identities without the arithmetic solver or propositional simplification.
+The shape and depth theorems remain available separately. The system-wide
+implication still uses OpenAI's complete proof.
+
+As a compatibility check, the types of the 44 existing public declarations
+in Inputs, Dynamics and Worked printed identically at the two revisions. This comparison
+also included the printed definitions of `raiseBy`, `NonLambda`, `Fill`,
+`InputStep`, `InputRun`, `InputWN`, `InputSN` and `Finishes`. Lean accepted
+the original three-arrow type and three-copy term by reflexivity in
+both versions. The text comparison is a diagnostic. Kernel replay
+checks the new proofs.
+
+### Typed gaps
+
+The fixed specification is [`toy`](../formal/TLCA9/Examples.lean#L7-L9).
+The context changes with the number of copies. No claim is made that
+terms reached after a change of inputs have the original type or that
+both relations have the same endpoints.
+
+| Lean result in `Examples.MissingLength.Family` | What it checks |
 |---|---|
-| [`typing`](../formal/TLCA9/Worked.lean#L31) | The context is valid. The start and endpoint both have type `U`. |
-| [`first_steps` and `paths`](../formal/TLCA9/Worked.lean#L80-L99) | There are exactly two ordinary first choices. Both displayed paths end at the same normal term. |
-| [`exact_lengths` and `exact_input_lengths`](../formal/TLCA9/Worked.lean#L157-L174) | In either relation a path can finish in exactly `n` steps if and only if `n = 2` or `n = 4`. |
-| [`prefix_bound` and `missing_three`](../formal/TLCA9/Worked.lean#L193-L210) | All prefixes have length at most four. A three-step prefix exists. No three-step prefix can end in normal form. |
+| [`typing`](../formal/TLCA9/Worked.lean#L70-L87) | For every arity k the context is valid and the initial term and displayed ordinary result both have type U. |
+| [`first_steps`](../formal/TLCA9/Worked.lean#L182-L192) | The ordinary first step contracts the argument or the outer redex. Annotations and the body admit no step. |
+| [`exact_lengths` and `exact_input_lengths`](../formal/TLCA9/Worked.lean#L201-L218) | The attainable finishing lengths are exactly 2 and k + 1. These are 1 and 2 for k = 0 and coincide for k = 1. |
+| [`prefix_iff` and `input_prefix_iff`](../formal/TLCA9/Worked.lean#L229-L244) | For positive arity k, every length from 0 through k + 1 is possible and none longer. |
+| [`gap` and `arbitrary_gaps`](../formal/TLCA9/Worked.lean#L247-L265) | One typed term at k = d + 2 realizes both classifications. Every length strictly between 2 and d + 3 is a prefix and cannot finish. |
 
-The ordinary typing, paths and length classification use no axioms.
-The other three checks use only `propext` and `Quot.sound`.
+The [copy invariant](../formal/TLCA9/Worked.lean#L98-L173) proves progress
+when the count is positive and a decrease by exactly one for **every**
+ordinary step. The argument covers all orders. The earlier [three-copy
+example](../formal/TLCA9/Worked.lean#L268-L310) specializes these results
+and retains both displayed paths to the same normal term. All eight family
+theorems replayed together with 448 declarations and no axioms. The seven
+original example theorems are also axiom-free.
+
+## Reproduce the paper
+
+With Tectonic 0.17.0 run `python3 scripts/paper.py` and then
+`python3 scripts/paper.py --check`. The latter rebuilds from an extracted
+archive in a fresh directory, checks for material TeX warnings, and compares
+both files byte for byte. In the extracted ZIP, run
+
+```sh
+SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode normalization.tex
+```
+
+The [paper record](../results/paper.txt) includes the separate ZIP rebuild,
+hashes and link checks. Links to changed declarations are pinned to the
+local proof commit. They require that commit to be available on GitHub.
+The [earlier paper](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/blob/e5ab0801aa6352ce37ae48ee7c0a86054cc9b1fc/paper/normalization.pdf)
+and its archive also passed the reproducibility check before editing.
+The revision preserves the five numbered results, moves the endpoint
+argument into Theorem 4 and extends Example 5.2 to all arities.
 
 ## Dependency order
 
@@ -121,8 +203,8 @@ chosen in the universal theorem.
   requires exact equality with [the reviewed table](../results/axioms.tsv).
   Rows without a second value have no axiom dependencies. Axiom names refer
   to Lean's foundational principles, separate from the parameter A of a PTS.
-  Of the 65 checked theorems, 30 use all three permitted axioms, 11 use
-  only `Quot.sound` and `propext`, one uses only `propext` and 23 use none.
+  Of the 74 checked theorems, 30 use all three permitted axioms, three use
+  only `Quot.sound` and `propext`, one uses only `propext` and 40 use none.
 * [Replay.lean](../scripts/Replay.lean) is a separate program. It reads full
   proof bodies, walks the transitive constants of the roots, includes mutual
   inductives and constructors, and rejects missing, unsafe and partial

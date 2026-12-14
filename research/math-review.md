@@ -31,7 +31,7 @@ conclusion follows from this review.
 ## Follow-up on Corollary 5
 
 A separate internal model review checked the exact-length argument before
-reading [the Lean change](../formal/TLCA9/Dynamics.lean#L92-L126).
+reading [the Lean change](https://github.com/mhenglein/TLCA-9-normalization-in-pure-type-systems/blob/6bedc467daf81893ee9796f2da7668f8f8cdc20b/formal/TLCA9/Dynamics.lean#L92-L126).
 The normal endpoint condition is essential. A prefix can have length three
 even when the only lengths to a normal form are two and four.
 
@@ -55,3 +55,22 @@ of Theorem 2 now identifies the finite branching argument used to obtain
 a normal endpoint. Corollary 5 describes the two starting terms explicitly.
 Example 5.3 starts from the normal variable `x` before filling it with
 `I x` and contracting back to `x`.
+
+## Review of the revision of 14 December 2026
+
+An independent internal reader derived the variable-arity argument,
+then compared the implementation and revised Section 5 with the previous
+three-copy example. The product rule is (V,V,V), and the variable g has
+one arrow for each occurrence of u. The head cannot become a redex in
+the ordinary reduction. Progress at every positive count rules out
+stopping early, while strict decrease rules out any longer run. For zero
+copies the outer contraction erases the argument. For one copy the two
+lengths coincide. The prefix formula for positive arity includes the tie.
+
+The reader also checked the shortened proof of Corollary 5. Pulling back
+an ordinary path preserves a normal endpoint by step matching in the
+opposite direction. The reader flagged a missing restriction in the README.
+The uniform bound there now applies explicitly to legal starting terms.
+Neither that bound nor the typing of a changing-input successor is needed
+to transfer finishing lengths. This was a source review, separate from
+the kernel checks and from external peer review.

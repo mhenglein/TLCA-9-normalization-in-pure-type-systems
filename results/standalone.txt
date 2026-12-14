@@ -1,8 +1,11 @@
 built TLCA9.Statement
+built TLCA9.Inputs
+TLCA9.Inputs: 1 roots, 350 declarations, axioms []
+checked TLCA9.input_finishes_iff
+Fresh kernel replay passed.
 built TLCA9.Examples
 built TLCA9.Shape
 built TLCA9.Bounds
-built TLCA9.Inputs
 built TLCA9.Dynamics
 built TLCA9.Worked
 built TLCA9.Restrictions

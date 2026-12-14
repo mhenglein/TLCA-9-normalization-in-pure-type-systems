@@ -5,17 +5,26 @@ Solution reaches all 33 original modules. No proof placeholders in built sources
 All 9 dependency revisions and Lean toolchain match the upstream pins.
 LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
 plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
-importGraph e928b72544873815af278d38681b31c0293588e3
 mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
-aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+importGraph e928b72544873815af278d38681b31c0293588e3
 Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
-proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+aesop 355695d523e41d0554926416cba2a2b3544fbbc9
 batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
 Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
-✔ [8935/8941] Built TLCA9.Restrictions (934ms)
-✔ [8937/8944] Built TLCA9.Worked (1.5s)
-✔ [8940/8970] Built TLCA9.Notation (1.5s)
-✔ [8969/8970] Built TLCA9 (77s)
+proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+✔ [1/14] Built TLCA9.Statement (579ms)
+✔ [8924/8938] Built TLCA9.Shape (1.4s)
+✔ [8925/8938] Built TLCA9.Inputs (1.1s)
+✔ [8927/8939] Built TLCA9.Examples (735ms)
+✔ [8929/8939] Built TLCA9.Bounds (1.0s)
+✔ [8930/8939] Built TLCA9.Bridge (13s)
+✔ [8932/8939] Built TLCA9.Dynamics (998ms)
+✔ [8933/8939] Built TLCA9.Restrictions (780ms)
+✔ [8934/8939] Built TLCA9.Worked (1.1s)
+✔ [8936/8941] Built TLCA9.Tests (16s)
+✔ [8937/8941] Built TLCA9.Notation (1.8s)
+✔ [8939/8970] Built TLCA9.Transfer (16s)
+✔ [8969/8970] Built TLCA9 (13s)
 Build completed successfully (8970 jobs).
 OAI.PureTypeSystem.weak_implies_strong	Classical.choice, Quot.sound, propext
 OAI.PureTypeSystem.relational_exclusion	Classical.choice, Quot.sound, propext
@@ -45,11 +54,12 @@ TLCA9.bounded_iff_sn	Classical.choice, Quot.sound, propext
 TLCA9.shape_runs	Quot.sound, propext
 TLCA9.depth_bound	Classical.choice, Quot.sound, propext
 TLCA9.uniform	Classical.choice, Quot.sound, propext
-TLCA9.Fill.pull	Quot.sound, propext
-TLCA9.Fill.push	Quot.sound, propext
-TLCA9.input_run_iff	Quot.sound, propext
-TLCA9.input_finishes_iff	Quot.sound, propext
-TLCA9.input_wn_iff	Quot.sound, propext
+TLCA9.Fill.pull	
+TLCA9.Fill.push	
+TLCA9.input_run_iff	
+TLCA9.input_normal_iff	
+TLCA9.input_finishes_iff	
+TLCA9.input_wn_iff	
 TLCA9.input_sn_iff	Classical.choice, Quot.sound, propext
 TLCA9.input_uniform	Classical.choice, Quot.sound, propext
 TLCA9.input_bgk	Classical.choice, Quot.sound, propext
@@ -79,10 +89,18 @@ TLCA9.Examples.MissingLength.typing
 TLCA9.Examples.MissingLength.first_steps	
 TLCA9.Examples.MissingLength.paths	
 TLCA9.Examples.MissingLength.exact_lengths	
-TLCA9.Examples.MissingLength.exact_input_lengths	Quot.sound, propext
-TLCA9.Examples.MissingLength.prefix_bound	Quot.sound, propext
-TLCA9.Examples.MissingLength.missing_three	Quot.sound, propext
-TLCA9: 65 roots, 11431 declarations, axioms [Classical.choice, Quot.sound, propext]
+TLCA9.Examples.MissingLength.exact_input_lengths	
+TLCA9.Examples.MissingLength.prefix_bound	
+TLCA9.Examples.MissingLength.missing_three	
+TLCA9.Examples.MissingLength.Family.typing	
+TLCA9.Examples.MissingLength.Family.first_steps	
+TLCA9.Examples.MissingLength.Family.exact_lengths	
+TLCA9.Examples.MissingLength.Family.exact_input_lengths	
+TLCA9.Examples.MissingLength.Family.prefix_iff	
+TLCA9.Examples.MissingLength.Family.input_prefix_iff	
+TLCA9.Examples.MissingLength.Family.gap	
+TLCA9.Examples.MissingLength.Family.arbitrary_gaps	
+TLCA9: 74 roots, 11464 declarations, axioms [Classical.choice, Quot.sound, propext]
 checked OAI.PureTypeSystem.weak_implies_strong
 checked OAI.PureTypeSystem.relational_exclusion
 checked OAI.PureTypeSystem.normalization_of_finite_exclusion
@@ -114,6 +132,7 @@ checked TLCA9.uniform
 checked TLCA9.Fill.pull
 checked TLCA9.Fill.push
 checked TLCA9.input_run_iff
+checked TLCA9.input_normal_iff
 checked TLCA9.input_finishes_iff
 checked TLCA9.input_wn_iff
 checked TLCA9.input_sn_iff
@@ -148,15 +167,23 @@ checked TLCA9.Examples.MissingLength.exact_lengths
 checked TLCA9.Examples.MissingLength.exact_input_lengths
 checked TLCA9.Examples.MissingLength.prefix_bound
 checked TLCA9.Examples.MissingLength.missing_three
+checked TLCA9.Examples.MissingLength.Family.typing
+checked TLCA9.Examples.MissingLength.Family.first_steps
+checked TLCA9.Examples.MissingLength.Family.exact_lengths
+checked TLCA9.Examples.MissingLength.Family.exact_input_lengths
+checked TLCA9.Examples.MissingLength.Family.prefix_iff
+checked TLCA9.Examples.MissingLength.Family.input_prefix_iff
+checked TLCA9.Examples.MissingLength.Family.gap
+checked TLCA9.Examples.MissingLength.Family.arbitrary_gaps
 Fresh kernel replay passed.
-The combined run reached its 20-minute limit during standalone leanchecker.
-The nine standalone modules had compiled. The full proof replay above passed.
-The following standalone run used a clean git archive of 6bedc467daf81893ee9796f2da7668f8f8cdc20b.
 built TLCA9.Statement
+built TLCA9.Inputs
+TLCA9.Inputs: 1 roots, 350 declarations, axioms []
+checked TLCA9.input_finishes_iff
+Fresh kernel replay passed.
 built TLCA9.Examples
 built TLCA9.Shape
 built TLCA9.Bounds
-built TLCA9.Inputs
 built TLCA9.Dynamics
 built TLCA9.Worked
 built TLCA9.Restrictions

@@ -50,3 +50,21 @@ this convention for renaming and the separate tag for extra free names.
 **Verdict.** No material gap, mismatch, variable capture or circular
 dependency was found. The original proof and local additions remain
 distinct. See [the verification record](verification.md).
+
+## Exact lengths and gaps, 14 December 2026
+
+A separate internal reviewer compared `Inputs` and `Dynamics` with
+`e5ab080`. The cutoff inequalities include equality for shifting and a
+strict inequality when removing a binder. The two uses of `Finishes.rec`
+keep the step count and the normal endpoint condition. The proof still
+allows open raw terms, independent occurrence choices, duplication and
+erasure, with no assumption about branching or normalization of a system.
+The reviewer checked the import change and the separation of the focused
+check from the full build.
+
+The gap reviewer checked the de Bruijn indices, both ordinary first
+choices and the special case k = 3 against the original paths and the
+named term. A second pass checked the single-witness statement
+`Family.arbitrary_gaps`, the standalone script, and the ordering of
+all 74 roots and axiom rows. Neither review involved running a checker.
+See the [verification record](verification.md) for the separate runs.
