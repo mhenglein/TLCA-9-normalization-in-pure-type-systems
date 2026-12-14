@@ -26,11 +26,12 @@ TLCA9.bounded_iff_sn	Classical.choice, Quot.sound, propext
 TLCA9.shape_runs	Quot.sound, propext
 TLCA9.depth_bound	Classical.choice, Quot.sound, propext
 TLCA9.uniform	Classical.choice, Quot.sound, propext
-TLCA9.Fill.pull	Quot.sound, propext
-TLCA9.Fill.push	Quot.sound, propext
-TLCA9.input_run_iff	Quot.sound, propext
-TLCA9.input_finishes_iff	Quot.sound, propext
-TLCA9.input_wn_iff	Quot.sound, propext
+TLCA9.Fill.pull	
+TLCA9.Fill.push	
+TLCA9.input_run_iff	
+TLCA9.input_normal_iff	
+TLCA9.input_finishes_iff	
+TLCA9.input_wn_iff	
 TLCA9.input_sn_iff	Classical.choice, Quot.sound, propext
 TLCA9.input_uniform	Classical.choice, Quot.sound, propext
 TLCA9.input_bgk	Classical.choice, Quot.sound, propext
@@ -60,6 +61,14 @@ TLCA9.Examples.MissingLength.typing
 TLCA9.Examples.MissingLength.first_steps	
 TLCA9.Examples.MissingLength.paths	
 TLCA9.Examples.MissingLength.exact_lengths	
-TLCA9.Examples.MissingLength.exact_input_lengths	Quot.sound, propext
-TLCA9.Examples.MissingLength.prefix_bound	Quot.sound, propext
-TLCA9.Examples.MissingLength.missing_three	Quot.sound, propext
+TLCA9.Examples.MissingLength.exact_input_lengths	
+TLCA9.Examples.MissingLength.prefix_bound	
+TLCA9.Examples.MissingLength.missing_three	
+TLCA9.Examples.MissingLength.Family.typing	
+TLCA9.Examples.MissingLength.Family.first_steps	
+TLCA9.Examples.MissingLength.Family.exact_lengths	
+TLCA9.Examples.MissingLength.Family.exact_input_lengths	
+TLCA9.Examples.MissingLength.Family.prefix_iff	
+TLCA9.Examples.MissingLength.Family.input_prefix_iff	
+TLCA9.Examples.MissingLength.Family.gap	
+TLCA9.Examples.MissingLength.Family.arbitrary_gaps	

@@ -29,6 +29,7 @@ TLCA9.uniform
 TLCA9.Fill.pull
 TLCA9.Fill.push
 TLCA9.input_run_iff
+TLCA9.input_normal_iff
 TLCA9.input_finishes_iff
 TLCA9.input_wn_iff
 TLCA9.input_sn_iff
@@ -63,3 +64,11 @@ TLCA9.Examples.MissingLength.exact_lengths
 TLCA9.Examples.MissingLength.exact_input_lengths
 TLCA9.Examples.MissingLength.prefix_bound
 TLCA9.Examples.MissingLength.missing_three
+TLCA9.Examples.MissingLength.Family.typing
+TLCA9.Examples.MissingLength.Family.first_steps
+TLCA9.Examples.MissingLength.Family.exact_lengths
+TLCA9.Examples.MissingLength.Family.exact_input_lengths
+TLCA9.Examples.MissingLength.Family.prefix_iff
+TLCA9.Examples.MissingLength.Family.input_prefix_iff
+TLCA9.Examples.MissingLength.Family.gap
+TLCA9.Examples.MissingLength.Family.arbitrary_gaps

@@ -1,15 +1,10 @@
 import TLCA9.Inputs
+import TLCA9.Bounds
 import TLCA9.Examples
 
 namespace TLCA9
 universe u
-variable {S : Type u} {x y z : Term S} {k n : Nat}
-
-/-- One simultaneous round of independent free-occurrence replacements,
-followed by exactly one ordinary β step. Replacements are never steps alone. -/
-def InputStep (x z : Term S) : Prop := ∃ y, Fill 0 x y ∧ Step y z
-
-theorem Step.withInputs (s : Step x y) : InputStep x y := ⟨x, .refl _ _, s⟩
+variable {S : Type u} {x y : Term S} {k n : Nat}
 
 inductive InputRun : Term S → Nat → Prop
   | zero (m) : InputRun m 0
@@ -60,21 +55,14 @@ theorem input_wn_iff : InputWN x ↔ WN x := by
   constructor
   · intro hw
     induction hw with
-    | stop h =>
-      refine ⟨_,.nil,?_⟩
-      rintro ⟨t,s⟩
-      exact h t s.withInputs
+    | stop h => exact ⟨_,.nil,fun ⟨_,s⟩ => input_normal_iff.mp h _ s⟩
     | more h _ ih =>
       obtain ⟨_,e,r⟩ := h
       obtain ⟨_,p,nf⟩ := ih
       exact e.weak ⟨_,.cons r p,nf⟩
   · rintro ⟨n,r,nf⟩
     induction r with
-    | nil =>
-      apply InputWN.stop
-      rintro _ ⟨_,e,s⟩
-      obtain ⟨_,h,_⟩ := e.pull s
-      exact nf ⟨_,h⟩
+    | nil => exact .stop (input_normal_iff.mpr fun _ s => nf ⟨_,s⟩)
     | cons s _ ih => exact .more s.withInputs (ih nf)
 
 theorem input_sn_iff : InputSN x ↔ SN x := by
@@ -88,42 +76,6 @@ theorem input_sn_iff : InputSN x ↔ SN x := by
       | succ n ih => exact .next (hr i) (ih _)
     obtain ⟨c,hc⟩ := (bounded_iff_sn _).mpr h
     exact Nat.not_succ_le_self c (hc _ (input_run_iff.mp (hh (c+1) 0)))
-
-/-- An exact length to a normal endpoint, rather than an arbitrary prefix. -/
-inductive Finishes (R : Term S → Term S → Prop) : Term S → Nat → Prop
-  | stop {m} : (∀ t, ¬R m t) → Finishes R m 0
-  | more {m t i} : R m t → Finishes R t i → Finishes R m (i+1)
-
-theorem Fill.finishes (e : Fill k x y) (r : Finishes Step y n) :
-    Finishes Step x n := by
-  induction r generalizing x with
-  | stop nf =>
-    apply Finishes.stop
-    intro t s
-    obtain ⟨u,h,_⟩ := e.push s
-    exact nf u h
-  | more s _ ih =>
-    obtain ⟨_,h,g⟩ := e.pull s
-    exact .more h (ih g)
-
-/-- Changing inputs preserves the exact lengths of terminating reductions.
-In particular a missing length between two attainable ones stays missing. -/
-theorem input_finishes_iff : Finishes InputStep x n ↔ Finishes Step x n := by
-  constructor
-  · intro h
-    induction h with
-    | stop nf => exact .stop (fun t s => nf t s.withInputs)
-    | more s _ ih =>
-      obtain ⟨_,e,r⟩ := s
-      exact e.finishes (.more r ih)
-  · intro h
-    induction h with
-    | stop nf =>
-      apply Finishes.stop
-      rintro _ ⟨_,e,s⟩
-      obtain ⟨_,h,_⟩ := e.pull s
-      exact nf _ h
-    | more s _ ih => exact .more s.withInputs ih
 
 namespace Examples
 open Term

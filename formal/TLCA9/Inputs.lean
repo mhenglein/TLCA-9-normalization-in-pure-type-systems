@@ -1,4 +1,4 @@
-import TLCA9.Bounds
+import TLCA9.Statement
 
 /- A strict extension on the same raw terms. Only Init is required here. -/
 namespace TLCA9
@@ -14,17 +14,23 @@ def raiseBy (d l : Nat) : Term S → Term S
   | .abs A b => .abs (raiseBy d l A) (raiseBy d (l+1) b)
   | .all A B => .all (raiseBy d l A) (raiseBy d (l+1) B)
 
+-- An index lifted past k binders lies at or above each cutoff up to k+l.
+private theorem below_lift {i j k l : Nat} (h : j ≤ k+l) (e : ¬i < l) : j ≤ i+k :=
+  Nat.le_trans h ((Nat.add_comm k i) ▸ Nat.add_le_add_left (Nat.le_of_not_lt e) k)
+
 private theorem shift_raised (x : Term S) {j k l : Nat} (h : l ≤ j) (h' : j ≤ k+l) :
     shift j (raiseBy k l x) = raiseBy (k+1) l x := by
   induction x generalizing j l with
   | v i =>
     simp only [raiseBy, shift]
-    congr 1
-    split <;> split <;> omega
+    by_cases e : i < l
+    · rw [ite_eq_left e, ite_eq_left (Nat.lt_of_lt_of_le e h), ite_eq_left e]
+    · rw [ite_eq_right e, ite_eq_right (Nat.not_lt.mpr (below_lift h' e)), ite_eq_right e]
+      rfl
   | s => rfl
-  | ap _ _ a b => simp only [raiseBy, shift, a h h', b h h']
+  | ap _ _ a b => rw [raiseBy, shift, raiseBy, a h h', b h h']
   | abs _ _ a b | all _ _ a b =>
-    simp only [raiseBy, shift, a h h', b (Nat.succ_le_succ h) (by omega)]
+    rw [raiseBy, shift, raiseBy, a h h', b (Nat.succ_le_succ h) (Nat.succ_le_succ h')]
 
 private theorem plug_raised (x z : Term S) {j k l : Nat} (h : l ≤ j) (h' : j ≤ k+l) :
     plug j z (raiseBy (k+1) l x) = raiseBy k l x := by
@@ -32,12 +38,15 @@ private theorem plug_raised (x z : Term S) {j k l : Nat} (h : l ≤ j) (h' : j �
   | v i =>
     simp only [raiseBy, plug]
     by_cases e : i < l
-    · simp [e, show i < j by omega]
-    · simp [e, show ¬i+(k+1) < j by omega, show i+(k+1) ≠ j by omega]
+    · rw [ite_eq_left e, ite_eq_left (Nat.lt_of_lt_of_le e h), ite_eq_left e]
+    · have gt : j < i+(k+1) := Nat.lt_succ_of_le (below_lift h' e)
+      rw [ite_eq_right e, ite_eq_right (Nat.not_lt.mpr (Nat.le_of_lt gt)),
+        ite_eq_right (Nat.ne_of_gt gt), ite_eq_right e]
+      rfl
   | s => rfl
-  | ap _ _ a b => simp only [raiseBy, plug, a z h h', b z h h']
+  | ap _ _ a b => rw [raiseBy, plug, raiseBy, a z h h', b z h h']
   | abs _ _ a b | all _ _ a b =>
-    simp only [raiseBy, plug, a z h h', b _ (Nat.succ_le_succ h) (by omega)]
+    rw [raiseBy, plug, raiseBy, a z h h', b _ (Nat.succ_le_succ h) (Nat.succ_le_succ h')]
 
 def NonLambda (m : Term S) := ∀ A b, m ≠ .abs A b
 
@@ -103,7 +112,7 @@ theorem shifted (e : Fill k x y) (h : j ≤ k) : Fill (k+1) (shift j x) (shift j
   | var => exact .var
   | @input k i x hi nf nl =>
     rw [shift_raised x (Nat.zero_le _) h]
-    simp only [shift, ite_eq_right (show ¬i < j by omega)]
+    rw [shift, ite_eq_right (Nat.not_lt.mpr (Nat.le_trans h hi))]
     exact .input (Nat.succ_le_succ hi) nf nl
   | sort => exact .sort
   | app _ _ q r => exact .app (q h) (r h)
@@ -123,14 +132,15 @@ private theorem plugged_aux {p : Nat} (e : Fill p x y) (g : Fill k a b) (h : j �
   | @input p i x hi nf nl =>
     subst p
     rw [plug_raised x b (Nat.zero_le _) h]
-    simp only [plug, ite_eq_right (show ¬i < j by omega), ite_eq_right (show i ≠ j by omega)]
-    exact .input (by omega) nf nl
+    have gt : j < i := Nat.lt_of_le_of_lt h hi
+    rw [plug, ite_eq_right (Nat.not_lt.mpr (Nat.le_of_lt gt)), ite_eq_right (Nat.ne_of_gt gt)]
+    exact .input (Nat.le_sub_one_of_lt hi) nf nl
   | sort => exact .sort
   | app _ _ q r => exact .app (q g h hp) (r g h hp)
   | lam _ _ q r =>
-    exact .lam (q g h hp) (r (g.shifted (Nat.zero_le _)) (Nat.succ_le_succ h) (by omega))
+    exact .lam (q g h hp) (r (g.shifted (Nat.zero_le _)) (Nat.succ_le_succ h) (congrArg Nat.succ hp))
   | pi _ _ q r =>
-    exact .pi (q g h hp) (r (g.shifted (Nat.zero_le _)) (Nat.succ_le_succ h) (by omega))
+    exact .pi (q g h hp) (r (g.shifted (Nat.zero_le _)) (Nat.succ_le_succ h) (congrArg Nat.succ hp))
 
 theorem plugged (e : Fill (k+1) x y) (g : Fill k a b) :
     Fill k (plug 0 a x) (plug 0 b y) := plugged_aux e g (Nat.zero_le _) rfl
@@ -206,4 +216,39 @@ theorem push (e : Fill k x y) (s : Step x t) : ∃ z, Step y z ∧ Fill k t z :=
       exact ⟨_,.cod h,.pi d g⟩
 
 end Fill
+
+variable {x y : Term S} {k n : Nat}
+
+/-- One simultaneous round of independent free-occurrence replacements,
+followed by exactly one ordinary β step. Replacements are never steps alone. -/
+def InputStep (x z : Term S) : Prop := ∃ y, Fill 0 x y ∧ Step y z
+
+theorem Step.withInputs (s : Step x y) : InputStep x y := ⟨x, .refl _ _, s⟩
+
+/-- Count steps to an endpoint with no outgoing step for the same relation. -/
+inductive Finishes (R : Term S → Term S → Prop) : Term S → Nat → Prop
+  | stop {m} : (∀ t, ¬R m t) → Finishes R m 0
+  | more {m t i} : R m t → Finishes R t i → Finishes R m (i+1)
+
+theorem Fill.finishes (e : Fill k x y) (r : Finishes Step y n) :
+    Finishes Step x n := by
+  induction r generalizing x with
+  | stop nf => exact .stop fun _ s => (e.push s).elim fun _ h => nf _ h.1
+  | more s _ ih =>
+    obtain ⟨_,h,g⟩ := e.pull s
+    exact .more h (ih g)
+
+/-- Identity fillings give one implication. Pulling back a proposed step gives the other. -/
+theorem input_normal_iff : (∀ t, ¬InputStep x t) ↔ (∀ t, ¬Step x t) :=
+  ⟨fun nf _ s => nf _ s.withInputs,
+   fun nf _ ⟨_,e,r⟩ => (e.pull r).elim fun _ h => nf _ h.1⟩
+
+/-- Pull an ordinary finishing path back through the first filling.
+There is no need to compose fillings, or to bound the length of a path. -/
+theorem input_finishes_iff : Finishes InputStep x n ↔ Finishes Step x n :=
+  ⟨Finishes.rec (fun nf => .stop (input_normal_iff.mp nf))
+      (fun ⟨_,e,r⟩ _ ih => e.finishes (.more r ih)),
+   Finishes.rec (fun nf => .stop (input_normal_iff.mpr nf))
+      (fun r _ ih => .more r.withInputs ih)⟩
+
 end TLCA9
